@@ -6,6 +6,7 @@ const sharedExternal = [
   'react-native',
   'react-native-svg',
   'lucide-react',
+  'lucide-react-native',
   'tamagui',
   /^@tamagui\//,
 ]

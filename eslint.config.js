@@ -44,7 +44,12 @@ export default tseslint.config(
   {
     // Universal components must stay platform-agnostic and app-decoupled
     files: ['src/components/**/*.{ts,tsx}'],
-    ignores: ['**/*.test.{ts,tsx}', '**/*.stories.{ts,tsx}', 'src/components/Icon/Icon.tsx'],
+    ignores: [
+      '**/*.test.{ts,tsx}',
+      '**/*.stories.{ts,tsx}',
+      'src/components/Icon/Icon.tsx',
+      'src/components/Icon/Icon.native.tsx',
+    ],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -61,7 +66,11 @@ export default tseslint.config(
             },
             {
               name: 'lucide-react',
-              message: 'Use the shared <Icon /> component (@tamagui/lucide-icons-2) instead of lucide-react.',
+              message: 'Use the shared <Icon /> component instead of lucide-react.',
+            },
+            {
+              name: 'lucide-react-native',
+              message: 'Use the shared <Icon /> component instead of lucide-react-native.',
             },
             {
               name: 'react-router-dom',

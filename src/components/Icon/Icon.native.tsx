@@ -1,24 +1,27 @@
 import type { ComponentType } from 'react'
-import { AlertCircle } from '@tamagui/lucide-icons-2/icons/AlertCircle'
-import { ArrowLeft } from '@tamagui/lucide-icons-2/icons/ArrowLeft'
-import { ArrowRight } from '@tamagui/lucide-icons-2/icons/ArrowRight'
-import { Calendar } from '@tamagui/lucide-icons-2/icons/Calendar'
-import { Check } from '@tamagui/lucide-icons-2/icons/Check'
-import { CheckCircle2 } from '@tamagui/lucide-icons-2/icons/CheckCircle2'
-import { ChevronDown } from '@tamagui/lucide-icons-2/icons/ChevronDown'
-import { ChevronLeft } from '@tamagui/lucide-icons-2/icons/ChevronLeft'
-import { ChevronRight } from '@tamagui/lucide-icons-2/icons/ChevronRight'
-import { Eye } from '@tamagui/lucide-icons-2/icons/Eye'
-import { EyeOff } from '@tamagui/lucide-icons-2/icons/EyeOff'
-import { Info } from '@tamagui/lucide-icons-2/icons/Info'
-import { Loader2 } from '@tamagui/lucide-icons-2/icons/Loader2'
-import { LogOut } from '@tamagui/lucide-icons-2/icons/LogOut'
-import { Plus } from '@tamagui/lucide-icons-2/icons/Plus'
-import { Search } from '@tamagui/lucide-icons-2/icons/Search'
-import { Settings } from '@tamagui/lucide-icons-2/icons/Settings'
-import { User } from '@tamagui/lucide-icons-2/icons/User'
-import { Video } from '@tamagui/lucide-icons-2/icons/Video'
-import { X } from '@tamagui/lucide-icons-2/icons/X'
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  EyeOff,
+  Info,
+  Loader2,
+  LogOut,
+  Plus,
+  Search,
+  Settings,
+  User,
+  Video,
+  X,
+} from 'lucide-react-native'
+import { useTheme } from 'tamagui'
 import { ICON_SIZE_PX, type IconName, type IconProps } from './Icon.types'
 
 type NativeIconComponent = ComponentType<{
@@ -58,11 +61,14 @@ export function Icon({
   strokeWidth = 1.75,
   'aria-hidden': ariaHidden = true,
 }: IconProps) {
+  const theme = useTheme()
   const IconComponent = iconRegistry[name]
+  const resolvedColor = theme[color]?.val ?? theme.color?.val ?? '#000000'
+
   return (
     <IconComponent
       size={ICON_SIZE_PX[size]}
-      color={color}
+      color={resolvedColor}
       strokeWidth={strokeWidth}
       aria-hidden={ariaHidden}
     />
