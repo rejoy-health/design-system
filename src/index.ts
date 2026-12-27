@@ -5,6 +5,19 @@ export * from './config'
 export type { ComponentCategory, ComponentMeta, ComponentPlatform } from './meta/types'
 
 export {
+  Alert,
+  alertMeta,
+  type AlertProps,
+  type AlertTone,
+} from './components/Alert'
+export {
+  Avatar,
+  avatarMeta,
+  type AvatarProps,
+  type AvatarSize,
+  type AvatarTone,
+} from './components/Avatar'
+export {
   Badge,
   badgeMeta,
   type BadgeProps,
@@ -18,7 +31,33 @@ export {
   type ButtonSize,
   type ButtonVariant,
 } from './components/Button'
+export {
+  Card,
+  cardMeta,
+  type CardPadding,
+  type CardProps,
+  type CardVariant,
+} from './components/Card'
 export { Label, labelMeta, type LabelProps } from './components/Label'
+export {
+  Modal,
+  modalMeta,
+  type ModalProps,
+  type ModalSize,
+} from './components/Modal'
+export {
+  Select,
+  selectMeta,
+  type SelectOption,
+  type SelectProps,
+} from './components/Select'
+export {
+  Tabs,
+  tabsMeta,
+  type TabOption,
+  type TabsProps,
+  type TabsVariant,
+} from './components/Tabs'
 export {
   Icon,
   ICON_NAMES,
@@ -27,3 +66,9 @@ export {
   type IconProps,
   type IconSize,
 } from './components/Icon'
+export {
+  TextField,
+  textFieldMeta,
+  type TextFieldProps,
+  type TextFieldRef,
+} from './components/TextField'

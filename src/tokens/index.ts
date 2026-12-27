@@ -30,6 +30,7 @@ export const colorTokens = {
   apricotBorder: 'rgba(242, 178, 124, 0.60)',
   apricotInk: '#8A5320',
   error: '#B23D33',
+  scrim: 'rgba(15, 23, 32, 0.40)',
 } as const
 
 export const spaceTokens = {

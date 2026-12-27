@@ -2,6 +2,7 @@ import { Text, styled, type GetProps } from 'tamagui'
 
 export const Label = styled(Text, {
   name: 'Label',
+  render: 'label',
   fontFamily: '$body',
   fontWeight: '500',
   color: '$color',

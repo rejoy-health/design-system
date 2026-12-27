@@ -24,17 +24,70 @@
 - `juniperPress`: `#13302E`
 - `onJuniper`: `#FFFFFF`
 - `sandstone`: `#E8DCCB`
+- `mistSage`: `#AECFC1`
 - `sageBadgeBg`: `rgba(174, 207, 193, 0.35)`
 - `mutedBadgeBorder`: `rgba(115, 105, 126, 0.25)`
 - `apricot`: `#F2B27C`
 - `apricotSoft`: `rgba(242, 178, 124, 0.20)`
 - `apricotBorder`: `rgba(242, 178, 124, 0.60)`
 - `apricotInk`: `#8A5320`
+- `scrim`: `rgba(15, 23, 32, 0.40)`
 
 ## Allowed Icon Names
 `alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `eye`, `eye-off`, `info`, `loader`, `log-out`, `plus`, `search`, `settings`, `user`, `video`, `x`
 
 ## Components
+### Alert
+- **Import:** `import { Alert } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-alert--all-tones`
+- **Source:** `src/components/Alert/Alert.tsx`
+
+Inline status banner and callout surface supporting error, success, calm, and warm semantic tones with automatic icon tinting and optional dismiss action.
+
+**Props:**
+- `children: ReactNode`
+- `tone?: AlertTone`
+- `icon?: IconName | null`
+- `onDismiss?: () => void`
+
+**When to use:**
+- Form validation errors, API feedback, and action confirmations (error / success).
+- Quiet reassurance or privacy asides (calm) and gentle notices (warm).
+
+**When NOT to use:**
+- Short 1–2 word status tags on cards or rows (use Badge).
+- Blocking confirmations that require user input (use Modal).
+
+**Accessibility:**
+- Uses role="alert" for error tone and role="status" for non-error tones.
+- Dismiss button exposes role="button" and aria-label="Dismiss".
+
+### Avatar
+- **Import:** `import { Avatar } from '@rejoy/design-system'`
+- **Category:** media | **Platforms:** web, native
+- **Story ID:** `components-avatar--all-variants`
+- **Source:** `src/components/Avatar/Avatar.tsx`
+
+Initials-only circular person avatar on a warm Re:Joy palette surface (sandstone, sage, apricot) across sm, md, lg, and xl sizes.
+
+**Props:**
+- `initials: string`
+- `tone?: AvatarTone`
+- `size?: AvatarSize`
+- `name?: string`
+
+**When to use:**
+- Representing therapists, group members, clinicians, or the signed-in user via initials.
+
+**When NOT to use:**
+- Member photos — Re:Joy intentionally uses initials rather than photographs in groups.
+- Status pills or counts (use Badge).
+
+**Accessibility:**
+- Pass name when the avatar stands alone so screen readers announce it with role="img".
+- Omit name when the full name is already rendered next to the avatar so it stays aria-hidden.
+
 ### Badge
 - **Import:** `import { Badge } from '@rejoy/design-system'`
 - **Category:** feedback | **Platforms:** web, native
@@ -89,6 +142,32 @@ Primary interactive action control with Re:Joy brand variants, rounded/pill shap
 - Renders role="button" with keyboard focus-visible ring on web.
 - Sets aria-busy when loading=true and blocks onPress when disabled or loading.
 
+### Card
+- **Import:** `import { Card } from '@rejoy/design-system'`
+- **Category:** layout | **Platforms:** web, native
+- **Story ID:** `components-card--all-variants`
+- **Source:** `src/components/Card/Card.tsx`
+
+Primary Re:Joy content surface with rounded-2xl corners, configurable padding (none, sm, md, lg), optional interactive hover border shift, and a hero Deep Juniper variant.
+
+**Props:**
+- `children: ReactNode`
+- `variant?: CardVariant`
+- `padding?: CardPadding`
+- `interactive?: boolean`
+
+**When to use:**
+- Grouping related content on Cloud app backgrounds (sessions, programs, auth forms, dashboard panels).
+- Use padding="none" for edge-to-edge tables or lists with internal dividers.
+- Use variant="hero" for primary Deep Juniper spotlight banners.
+
+**When NOT to use:**
+- Inline status banners or error messages (use Alert).
+- Modal overlays or bottom sheets (use Modal).
+
+**Accessibility:**
+- When interactive is enabled with an onPress handler, provide role="button" and an accessible label.
+
 ### Icon
 - **Import:** `import { Icon } from '@rejoy/design-system'`
 - **Category:** media | **Platforms:** web, native
@@ -136,3 +215,118 @@ Medium-weight body label for form fields, section captions, and status metadata 
 
 **Accessibility:**
 - Maintains readable contrast across light and dark themes via semantic color tokens.
+
+### Modal
+- **Import:** `import { Modal } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-modal--default`
+- **Source:** `src/components/Modal/Modal.tsx`
+
+Accessible modal dialog on desktop web that automatically adapts to a swipe-to-dismiss BottomSheet on touch/native platforms via Tamagui Adapt.
+
+**Props:**
+- `open?: boolean`
+- `onClose: () => void`
+- `title: string`
+- `subtitle?: string`
+- `size?: ModalSize`
+- `children: ReactNode`
+
+**When to use:**
+- Focused form flows, confirmations, and detail overlays (invite user, create session, edit member).
+
+**When NOT to use:**
+- Non-blocking feedback banners (use Alert).
+- Long multi-step pages that belong on their own route.
+
+**Accessibility:**
+- Renders an accessible dialog with labelled title, optional description, Escape-to-close, and labelled Close button.
+- Adapts to a touch-friendly bottom sheet with drag handle on mobile devices.
+
+### Select
+- **Import:** `import { Select } from '@rejoy/design-system'`
+- **Category:** forms | **Platforms:** web, native
+- **Story ID:** `components-select--default`
+- **Source:** `src/components/Select/Select.tsx`
+
+Typed cross-platform select dropdown with label, hint, and error state that adapts to a BottomSheet picker on touch/native devices.
+
+**Props:**
+- `id?: string`
+- `label?: string`
+- `optional?: boolean`
+- `hint?: string`
+- `error?: string`
+- `placeholder?: string`
+- `disabled?: boolean`
+- `options: readonly SelectOption<T>[]`
+- `value: T`
+- `onValueChange: (value: T) => void`
+
+**When to use:**
+- Choosing a single value from a known set of options (roles, cohorts, timezones, statuses).
+
+**When NOT to use:**
+- Switching between visible page sections (use Tabs).
+- Free-form text entry (use TextField).
+
+**Accessibility:**
+- Associates the Label with the trigger via React.useId().
+- Keyboard-navigable dropdown on web and accessible sheet picker on touch devices.
+
+### Tabs
+- **Import:** `import { Tabs } from '@rejoy/design-system'`
+- **Category:** navigation | **Platforms:** web, native
+- **Story ID:** `components-tabs--all-variants`
+- **Source:** `src/components/Tabs/Tabs.tsx`
+
+Horizontal tab bar with pill (Deep Juniper active) and underline (Coral active indicator) variants, optional leading icon, and Badge count.
+
+**Props:**
+- `items: readonly TabOption<T>[]`
+- `value: T`
+- `onChange: (value: T) => void`
+- `variant?: TabsVariant`
+- `ariaLabel?: string`
+
+**When to use:**
+- Switching between sibling views within a page or workspace (e.g. Users vs Invitations, Group overview vs Members).
+
+**When NOT to use:**
+- Primary top-level app navigation (use app shell / router navigation).
+- Binary on/off settings (use a Switch or Toggle).
+
+**Accessibility:**
+- Uses role="tablist" with role="tab" and aria-selected on each tab.
+- Pass ariaLabel when the tab bar is not preceded by a heading describing its scope.
+
+### TextField
+- **Import:** `import { TextField } from '@rejoy/design-system'`
+- **Category:** forms | **Platforms:** web, native
+- **Story ID:** `components-textfield--all-states`
+- **Source:** `src/components/TextField/TextField.tsx`
+
+Unified cross-platform text input and multiline textarea with label, optional indicator, helper hint, validation error state, and built-in password visibility toggle.
+
+**Props:**
+- `ref?: Ref<TextFieldRef>`
+- `label?: string`
+- `optional?: boolean`
+- `hint?: string`
+- `error?: string`
+- `multiline?: boolean`
+- `rows?: number`
+- `secureTextEntry?: boolean`
+
+**When to use:**
+- Single-line text, email, password, and search inputs across web and native forms.
+- Multi-line reflections or notes using multiline and rows.
+
+**When NOT to use:**
+- Choosing from a fixed list of options (use Select).
+- Standalone non-form labels (use Label).
+
+**Accessibility:**
+- Automatically associates the Label with the input via React.useId() when id is not passed.
+- Marks invalid fields with aria-invalid and announces error text with role="alert".
+- Password toggle exposes an accessible Show/Hide password button.

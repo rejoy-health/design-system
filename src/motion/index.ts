@@ -1,4 +1,4 @@
-import { createAnimations as createCssAnimations } from '@tamagui/animations-css'
+import { createAnimations as createCssAnimations } from '@tamagui/animations-css/extras'
 import { createAnimations as createNativeAnimations } from '@tamagui/animations-react-native'
 import { isWeb } from 'tamagui'
 

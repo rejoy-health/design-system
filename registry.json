@@ -28,7 +28,8 @@
       "apricotSoft",
       "apricotBorder",
       "apricotInk",
-      "error"
+      "error",
+      "scrim"
     ],
     "semanticColors": [
       "background",
@@ -54,12 +55,14 @@
       "juniperPress",
       "onJuniper",
       "sandstone",
+      "mistSage",
       "sageBadgeBg",
       "mutedBadgeBorder",
       "apricot",
       "apricotSoft",
       "apricotBorder",
-      "apricotInk"
+      "apricotInk",
+      "scrim"
     ],
     "space": [
       "0",
@@ -108,6 +111,99 @@
     "x"
   ],
   "components": [
+    {
+      "name": "Alert",
+      "category": "feedback",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Inline status banner and callout surface supporting error, success, calm, and warm semantic tones with automatic icon tinting and optional dismiss action.",
+      "storyId": "components-alert--all-tones",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "tone",
+          "type": "AlertTone",
+          "optional": true
+        },
+        {
+          "name": "icon",
+          "type": "IconName | null",
+          "optional": true
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Form validation errors, API feedback, and action confirmations (error / success).",
+        "Quiet reassurance or privacy asides (calm) and gentle notices (warm)."
+      ],
+      "whenNotToUse": [
+        "Short 1–2 word status tags on cards or rows (use Badge).",
+        "Blocking confirmations that require user input (use Modal)."
+      ],
+      "a11y": [
+        "Uses role=\"alert\" for error tone and role=\"status\" for non-error tones.",
+        "Dismiss button exposes role=\"button\" and aria-label=\"Dismiss\"."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Callout"
+    },
+    {
+      "name": "Avatar",
+      "category": "media",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Initials-only circular person avatar on a warm Re:Joy palette surface (sandstone, sage, apricot) across sm, md, lg, and xl sizes.",
+      "storyId": "components-avatar--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Avatar/Avatar.tsx",
+      "props": [
+        {
+          "name": "initials",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "tone",
+          "type": "AvatarTone",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "AvatarSize",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Representing therapists, group members, clinicians, or the signed-in user via initials."
+      ],
+      "whenNotToUse": [
+        "Member photos — Re:Joy intentionally uses initials rather than photographs in groups.",
+        "Status pills or counts (use Badge)."
+      ],
+      "a11y": [
+        "Pass name when the avatar stands alone so screen readers announce it with role=\"img\".",
+        "Omit name when the full name is already rendered next to the avatar so it stays aria-hidden."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/PersonAvatar"
+    },
     {
       "name": "Badge",
       "category": "feedback",
@@ -219,6 +315,53 @@
       ]
     },
     {
+      "name": "Card",
+      "category": "layout",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Primary Re:Joy content surface with rounded-2xl corners, configurable padding (none, sm, md, lg), optional interactive hover border shift, and a hero Deep Juniper variant.",
+      "storyId": "components-card--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Card/Card.tsx",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "CardVariant",
+          "optional": true
+        },
+        {
+          "name": "padding",
+          "type": "CardPadding",
+          "optional": true
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Grouping related content on Cloud app backgrounds (sessions, programs, auth forms, dashboard panels).",
+        "Use padding=\"none\" for edge-to-edge tables or lists with internal dividers.",
+        "Use variant=\"hero\" for primary Deep Juniper spotlight banners."
+      ],
+      "whenNotToUse": [
+        "Inline status banners or error messages (use Alert).",
+        "Modal overlays or bottom sheets (use Modal)."
+      ],
+      "a11y": [
+        "When interactive is enabled with an onPress handler, provide role=\"button\" and an accessible label."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Card"
+    },
+    {
       "name": "Icon",
       "category": "media",
       "platforms": [
@@ -291,6 +434,257 @@
       "a11y": [
         "Maintains readable contrast across light and dark themes via semantic color tokens."
       ]
+    },
+    {
+      "name": "Modal",
+      "category": "feedback",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Accessible modal dialog on desktop web that automatically adapts to a swipe-to-dismiss BottomSheet on touch/native platforms via Tamagui Adapt.",
+      "storyId": "components-modal--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Modal/Modal.tsx",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "ModalSize",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "Focused form flows, confirmations, and detail overlays (invite user, create session, edit member)."
+      ],
+      "whenNotToUse": [
+        "Non-blocking feedback banners (use Alert).",
+        "Long multi-step pages that belong on their own route."
+      ],
+      "a11y": [
+        "Renders an accessible dialog with labelled title, optional description, Escape-to-close, and labelled Close button.",
+        "Adapts to a touch-friendly bottom sheet with drag handle on mobile devices."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Modal"
+    },
+    {
+      "name": "Select",
+      "category": "forms",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Typed cross-platform select dropdown with label, hint, and error state that adapts to a BottomSheet picker on touch/native devices.",
+      "storyId": "components-select--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "options",
+          "type": "readonly SelectOption<T>[]",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: T) => void",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "Choosing a single value from a known set of options (roles, cohorts, timezones, statuses)."
+      ],
+      "whenNotToUse": [
+        "Switching between visible page sections (use Tabs).",
+        "Free-form text entry (use TextField)."
+      ],
+      "a11y": [
+        "Associates the Label with the trigger via React.useId().",
+        "Keyboard-navigable dropdown on web and accessible sheet picker on touch devices."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/TextField"
+    },
+    {
+      "name": "Tabs",
+      "category": "navigation",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Horizontal tab bar with pill (Deep Juniper active) and underline (Coral active indicator) variants, optional leading icon, and Badge count.",
+      "storyId": "components-tabs--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly TabOption<T>[]",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: T) => void",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "TabsVariant",
+          "optional": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Switching between sibling views within a page or workspace (e.g. Users vs Invitations, Group overview vs Members)."
+      ],
+      "whenNotToUse": [
+        "Primary top-level app navigation (use app shell / router navigation).",
+        "Binary on/off settings (use a Switch or Toggle)."
+      ],
+      "a11y": [
+        "Uses role=\"tablist\" with role=\"tab\" and aria-selected on each tab.",
+        "Pass ariaLabel when the tab bar is not preceded by a heading describing its scope."
+      ],
+      "magicPatternsRef": "shared/therapist/components/ui/Tabs"
+    },
+    {
+      "name": "TextField",
+      "category": "forms",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Unified cross-platform text input and multiline textarea with label, optional indicator, helper hint, validation error state, and built-in password visibility toggle.",
+      "storyId": "components-textfield--all-states",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/TextField/TextField.tsx",
+      "props": [
+        {
+          "name": "ref",
+          "type": "Ref<TextFieldRef>",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "secureTextEntry",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Single-line text, email, password, and search inputs across web and native forms.",
+        "Multi-line reflections or notes using multiline and rows."
+      ],
+      "whenNotToUse": [
+        "Choosing from a fixed list of options (use Select).",
+        "Standalone non-form labels (use Label)."
+      ],
+      "a11y": [
+        "Automatically associates the Label with the input via React.useId() when id is not passed.",
+        "Marks invalid fields with aria-invalid and announces error text with role=\"alert\".",
+        "Password toggle exposes an accessible Show/Hide password button."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/TextField"
     }
   ]
 }

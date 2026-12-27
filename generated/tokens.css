@@ -25,6 +25,7 @@
   --rejoy-apricot-border: rgba(242, 178, 124, 0.60);
   --rejoy-apricot-ink: #8A5320;
   --rejoy-error: #B23D33;
+  --rejoy-scrim: rgba(15, 23, 32, 0.40);
 }
 
 @theme {
@@ -56,6 +57,7 @@
   --color-apricot-border: var(--rejoy-apricot-border);
   --color-apricot-ink: var(--rejoy-apricot-ink);
   --color-error: var(--rejoy-error);
+  --color-scrim: var(--rejoy-scrim);
 
   --radius-0: 0px;
   --radius-sm: 10px;
