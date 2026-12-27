@@ -17,6 +17,7 @@ export type ButtonShape = 'rounded' | 'pill'
 
 const ButtonFrame = styled(View, {
   name: 'Button',
+  render: 'button',
   role: 'button',
   flexDirection: 'row',
   alignItems: 'center',
@@ -157,6 +158,7 @@ export interface ButtonProps
   loading?: boolean
   icon?: IconName
   iconAfter?: IconName
+  type?: 'button' | 'submit' | 'reset'
 }
 
 function getContentColor(variant: ButtonVariant): SemanticColorToken {
@@ -183,12 +185,17 @@ export function Button({
   disabled = false,
   icon,
   iconAfter,
+  type = 'button',
   onPress,
   ...rest
 }: ButtonProps) {
   const isDisabled = Boolean(disabled || loading)
   const contentColor = getContentColor(variant)
   const iconSize = BUTTON_ICON_SIZE[size]
+  const derivedLabel =
+    typeof children === 'string' || typeof children === 'number'
+      ? String(children)
+      : undefined
 
   return (
     <ButtonFrame
@@ -198,7 +205,12 @@ export function Button({
       fullWidth={fullWidth}
       disabled={isDisabled}
       aria-busy={loading}
+      accessible
+      accessibilityRole="button"
+      accessibilityLabel={derivedLabel}
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
       onPress={isDisabled ? undefined : onPress}
+      {...(isWeb ? ({ type } as Record<string, unknown>) : undefined)}
       {...rest}
     >
       {loading ? (

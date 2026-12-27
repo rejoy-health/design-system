@@ -129,6 +129,7 @@ Primary interactive action control with Re:Joy brand variants, rounded/pill shap
 - `loading?: boolean`
 - `icon?: IconName`
 - `iconAfter?: IconName`
+- `type?: 'button' | 'submit' | 'reset'`
 
 **When to use:**
 - Triggering primary or secondary user actions (submit, confirm, cancel, navigate).

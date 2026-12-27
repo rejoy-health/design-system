@@ -299,6 +299,11 @@
           "name": "iconAfter",
           "type": "IconName",
           "optional": true
+        },
+        {
+          "name": "type",
+          "type": "'button' | 'submit' | 'reset'",
+          "optional": true
         }
       ],
       "whenToUse": [
