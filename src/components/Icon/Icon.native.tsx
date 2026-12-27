@@ -63,7 +63,7 @@ export function Icon({
 }: IconProps) {
   const theme = useTheme()
   const IconComponent = iconRegistry[name]
-  const resolvedColor = theme[color]?.val ?? theme.color?.val ?? '#000000'
+  const resolvedColor = theme[color]?.val ?? theme.color?.val ?? 'currentColor'
 
   return (
     <IconComponent
