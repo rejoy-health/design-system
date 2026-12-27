@@ -205,12 +205,15 @@ export function Button({
       fullWidth={fullWidth}
       disabled={isDisabled}
       aria-busy={loading}
-      accessible
-      accessibilityRole="button"
-      accessibilityLabel={derivedLabel}
-      accessibilityState={{ disabled: isDisabled, busy: loading }}
       onPress={isDisabled ? undefined : onPress}
-      {...(isWeb ? ({ type } as Record<string, unknown>) : undefined)}
+      {...(isWeb
+        ? ({ type } as Record<string, unknown>)
+        : {
+            accessible: true,
+            accessibilityRole: 'button' as const,
+            accessibilityLabel: derivedLabel,
+            accessibilityState: { disabled: isDisabled, busy: loading },
+          })}
       {...rest}
     >
       {loading ? (

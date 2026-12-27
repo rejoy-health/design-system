@@ -42,4 +42,18 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled()
     expect(screen.getByRole('button').getAttribute('aria-busy')).toBe('true')
   })
+
+  it('does not leak React Native accessibility props onto the web DOM element', () => {
+    render(
+      <DesignSystemProvider>
+        <Button>Save</Button>
+      </DesignSystemProvider>,
+    )
+
+    const button = screen.getByRole('button')
+    expect(button.hasAttribute('accessible')).toBe(false)
+    expect(button.hasAttribute('accessibilityRole')).toBe(false)
+    expect(button.hasAttribute('accessibilityLabel')).toBe(false)
+    expect(button.hasAttribute('accessibilityState')).toBe(false)
+  })
 })
