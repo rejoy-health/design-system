@@ -15,6 +15,7 @@ export const colorTokens = {
   mistSage: '#AECFC1',
   mistSageSubtle: 'rgba(174, 207, 193, 0.20)',
   mistSageHover: 'rgba(174, 207, 193, 0.25)',
+  mistSageBadge: 'rgba(174, 207, 193, 0.35)',
   mistSagePress: 'rgba(174, 207, 193, 0.40)',
   mistSageBorder: 'rgba(174, 207, 193, 0.60)',
 
@@ -23,7 +24,10 @@ export const colorTokens = {
   white: '#FFFFFF',
   ink: '#0F1720',
   plumGray: '#73697E',
+  plumGrayBorder: 'rgba(115, 105, 126, 0.25)',
   apricot: '#F2B27C',
+  apricotSoft: 'rgba(242, 178, 124, 0.20)',
+  apricotBorder: 'rgba(242, 178, 124, 0.60)',
   apricotInk: '#8A5320',
   error: '#B23D33',
 } as const

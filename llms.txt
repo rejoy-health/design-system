@@ -9,12 +9,13 @@
 - Reference components in review by their Storybook Story ID.
 
 ## Semantic Color Tokens
-background, backgroundApp, backgroundSubtle, backgroundHover, backgroundPress, color, colorHeading, colorMuted, colorDanger, borderColor, borderColorSubtle, borderColorStrong, coral, coralHover, coralPress, coralSoft, coralBorder, onCoral, juniper, juniperHover, juniperPress, onJuniper, sandstone, apricot, apricotInk
+background, backgroundApp, backgroundSubtle, backgroundHover, backgroundPress, color, colorHeading, colorMuted, colorDanger, borderColor, borderColorSubtle, borderColorStrong, coral, coralHover, coralPress, coralSoft, coralBorder, onCoral, juniper, juniperHover, juniperPress, onJuniper, sandstone, sageBadgeBg, mutedBadgeBorder, apricot, apricotSoft, apricotBorder, apricotInk
 
 ## Allowed Icon Names
 alert-circle, arrow-left, arrow-right, calendar, check, check-circle, chevron-down, chevron-left, chevron-right, eye, eye-off, info, loader, log-out, plus, search, settings, user, video, x
 
 ## Components
+- **Badge** (web, native) — Compact pill status indicator using Re:Joy semantic tones (sage, apricot, muted, juniper, error) with optional leading icon. [story: `components-badge--all-variants`]
 - **Button** (web, native) — Primary interactive action control with Re:Joy brand variants, rounded/pill shapes, icon slots, loading spinner, and platform-tuned motion. [story: `components-button--all-variants`]
 - **Icon** (web, native) — Curated cross-platform Lucide icon wrapper using Tamagui semantic color tokens and standardized sizing. [story: `components-icon--gallery`]
 - **Label** (web, native) — Medium-weight body label for form fields, section captions, and status metadata using Inter and semantic tones. [story: `components-label--all-variants`]

@@ -5,6 +5,12 @@ export * from './config'
 export type { ComponentCategory, ComponentMeta, ComponentPlatform } from './meta/types'
 
 export {
+  Badge,
+  badgeMeta,
+  type BadgeProps,
+  type BadgeVariant,
+} from './components/Badge'
+export {
   Button,
   buttonMeta,
   type ButtonProps,

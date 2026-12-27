@@ -57,6 +57,7 @@
     "storybook": "storybook dev -p 6060",
     "build-storybook": "npm run generate && storybook build && cp llms.txt llms-full.txt registry.json generated/tokens.json generated/tokens.css storybook-static/",
     "check": "npm run verify:structure && npm run generate && npm run lint && npm run typecheck && npm run test && npm run build",
+    "prepare": "npm run build",
     "prepublishOnly": "npm run check",
     "changeset": "changeset",
     "version-packages": "changeset version",

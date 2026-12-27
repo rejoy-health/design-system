@@ -29,7 +29,11 @@ export const lightTheme = {
   onJuniper: colorTokens.white,
 
   sandstone: colorTokens.sandstone,
+  sageBadgeBg: colorTokens.mistSageBadge,
+  mutedBadgeBorder: colorTokens.plumGrayBorder,
   apricot: colorTokens.apricot,
+  apricotSoft: colorTokens.apricotSoft,
+  apricotBorder: colorTokens.apricotBorder,
   apricotInk: colorTokens.apricotInk,
 } as const
 

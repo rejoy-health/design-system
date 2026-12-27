@@ -11,6 +11,7 @@
   --rejoy-mist-sage: #AECFC1;
   --rejoy-mist-sage-subtle: rgba(174, 207, 193, 0.20);
   --rejoy-mist-sage-hover: rgba(174, 207, 193, 0.25);
+  --rejoy-mist-sage-badge: rgba(174, 207, 193, 0.35);
   --rejoy-mist-sage-press: rgba(174, 207, 193, 0.40);
   --rejoy-mist-sage-border: rgba(174, 207, 193, 0.60);
   --rejoy-sandstone: #E8DCCB;
@@ -18,7 +19,10 @@
   --rejoy-white: #FFFFFF;
   --rejoy-ink: #0F1720;
   --rejoy-plum-gray: #73697E;
+  --rejoy-plum-gray-border: rgba(115, 105, 126, 0.25);
   --rejoy-apricot: #F2B27C;
+  --rejoy-apricot-soft: rgba(242, 178, 124, 0.20);
+  --rejoy-apricot-border: rgba(242, 178, 124, 0.60);
   --rejoy-apricot-ink: #8A5320;
   --rejoy-error: #B23D33;
 }
@@ -38,6 +42,7 @@
   --color-mist-sage: var(--rejoy-mist-sage);
   --color-mist-sage-subtle: var(--rejoy-mist-sage-subtle);
   --color-mist-sage-hover: var(--rejoy-mist-sage-hover);
+  --color-mist-sage-badge: var(--rejoy-mist-sage-badge);
   --color-mist-sage-press: var(--rejoy-mist-sage-press);
   --color-mist-sage-border: var(--rejoy-mist-sage-border);
   --color-sandstone: var(--rejoy-sandstone);
@@ -45,7 +50,10 @@
   --color-white: var(--rejoy-white);
   --color-ink: var(--rejoy-ink);
   --color-plum-gray: var(--rejoy-plum-gray);
+  --color-plum-gray-border: var(--rejoy-plum-gray-border);
   --color-apricot: var(--rejoy-apricot);
+  --color-apricot-soft: var(--rejoy-apricot-soft);
+  --color-apricot-border: var(--rejoy-apricot-border);
   --color-apricot-ink: var(--rejoy-apricot-ink);
   --color-error: var(--rejoy-error);
 

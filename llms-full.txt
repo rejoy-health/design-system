@@ -24,13 +24,40 @@
 - `juniperPress`: `#13302E`
 - `onJuniper`: `#FFFFFF`
 - `sandstone`: `#E8DCCB`
+- `sageBadgeBg`: `rgba(174, 207, 193, 0.35)`
+- `mutedBadgeBorder`: `rgba(115, 105, 126, 0.25)`
 - `apricot`: `#F2B27C`
+- `apricotSoft`: `rgba(242, 178, 124, 0.20)`
+- `apricotBorder`: `rgba(242, 178, 124, 0.60)`
 - `apricotInk`: `#8A5320`
 
 ## Allowed Icon Names
 `alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `eye`, `eye-off`, `info`, `loader`, `log-out`, `plus`, `search`, `settings`, `user`, `video`, `x`
 
 ## Components
+### Badge
+- **Import:** `import { Badge } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-badge--all-variants`
+- **Source:** `src/components/Badge/Badge.tsx`
+
+Compact pill status indicator using Re:Joy semantic tones (sage, apricot, muted, juniper, error) with optional leading icon.
+
+**Props:**
+- `children: ReactNode`
+- `variant?: BadgeVariant`
+- `icon?: IconName`
+
+**When to use:**
+- Session statuses, user roles, group tags, and compact metadata pills.
+
+**When NOT to use:**
+- Interactive buttons or dismissible filter chips (use Button or a dedicated Chip).
+- Multi-sentence error banners (use Alert).
+
+**Accessibility:**
+- Pair semantic colors with clear text labels so status is never conveyed by color alone.
+
 ### Button
 - **Import:** `import { Button } from '@rejoy/design-system'`
 - **Category:** actions | **Platforms:** web, native
