@@ -112,6 +112,61 @@
   ],
   "components": [
     {
+      "name": "ActionCard",
+      "category": "layout",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Composable card layout combining a Literata title, optional status Badge, description, metadata line, and primary full-width Button action.",
+      "storyId": "components-actioncard--all-states",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/ActionCard/ActionCard.tsx",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "badge",
+          "type": "ActionCardBadge",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "action",
+          "type": "ActionCardAction",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Session cards, program cards, and task cards that present a summary with a status pill and single primary action."
+      ],
+      "whenNotToUse": [
+        "Generic content containers without a title/action header pattern (use Card).",
+        "Dense multi-column records (use a table on web)."
+      ],
+      "a11y": [
+        "Delegates button semantics and disabled/busy states to the design-system Button primitive."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Card"
+    },
+    {
       "name": "Alert",
       "category": "feedback",
       "platforms": [
@@ -438,6 +493,50 @@
       ],
       "a11y": [
         "Maintains readable contrast across light and dark themes via semantic color tokens."
+      ]
+    },
+    {
+      "name": "LoadingScreen",
+      "category": "feedback",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Full-surface Re:Joy loading and splash state with optional custom illustration slot (or Spinner fallback), Wordmark, subtitle, and status text.",
+      "storyId": "components-loadingscreen--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/LoadingScreen/LoadingScreen.tsx",
+      "props": [
+        {
+          "name": "subtitle",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "statusText",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "illustration",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "showWordmark",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "App boot, auth session hydration, or full-page route transitions across web and mobile."
+      ],
+      "whenNotToUse": [
+        "Inline button submit states (use Button loading prop).",
+        "Small in-card loading indicators (use Tamagui Spinner)."
+      ],
+      "a11y": [
+        "Uses role=\"status\" and aria-live=\"polite\" so screen readers announce loading progress."
       ]
     },
     {

@@ -15,6 +15,7 @@ background, backgroundApp, backgroundSubtle, backgroundHover, backgroundPress, c
 alert-circle, arrow-left, arrow-right, calendar, check, check-circle, chevron-down, chevron-left, chevron-right, eye, eye-off, info, loader, log-out, plus, search, settings, user, video, x
 
 ## Components
+- **ActionCard** (web, native) — Composable card layout combining a Literata title, optional status Badge, description, metadata line, and primary full-width Button action. [story: `components-actioncard--all-states`]
 - **Alert** (web, native) — Inline status banner and callout surface supporting error, success, calm, and warm semantic tones with automatic icon tinting and optional dismiss action. [story: `components-alert--all-tones`]
 - **Avatar** (web, native) — Initials-only circular person avatar on a warm Re:Joy palette surface (sandstone, sage, apricot) across sm, md, lg, and xl sizes. [story: `components-avatar--all-variants`]
 - **Badge** (web, native) — Compact pill status indicator using Re:Joy semantic tones (sage, apricot, muted, juniper, error) with optional leading icon. [story: `components-badge--all-variants`]
@@ -22,6 +23,7 @@ alert-circle, arrow-left, arrow-right, calendar, check, check-circle, chevron-do
 - **Card** (web, native) — Primary Re:Joy content surface with rounded-2xl corners, configurable padding (none, sm, md, lg), optional interactive hover border shift, and a hero Deep Juniper variant. [story: `components-card--all-variants`]
 - **Icon** (web, native) — Curated cross-platform Lucide icon wrapper using Tamagui semantic color tokens and standardized sizing. [story: `components-icon--gallery`]
 - **Label** (web, native) — Medium-weight body label for form fields, section captions, and status metadata using Inter and semantic tones. [story: `components-label--all-variants`]
+- **LoadingScreen** (web, native) — Full-surface Re:Joy loading and splash state with optional custom illustration slot (or Spinner fallback), Wordmark, subtitle, and status text. [story: `components-loadingscreen--default`]
 - **Modal** (web, native) — Accessible modal dialog on desktop web that automatically adapts to a swipe-to-dismiss BottomSheet on touch/native platforms via Tamagui Adapt. [story: `components-modal--default`]
 - **PageHeader** (web, native) — Top-of-page header with optional router-agnostic back button, uppercase eyebrow, Literata h1 title, metadata, description, and trailing actions. [story: `components-pageheader--default`]
 - **SectionHeading** (web, native) — Literata section heading (h2 or h3) with optional muted description and trailing action slot. [story: `components-sectionheading--default`]

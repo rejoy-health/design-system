@@ -37,6 +37,32 @@
 `alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `eye`, `eye-off`, `info`, `loader`, `log-out`, `plus`, `search`, `settings`, `user`, `video`, `x`
 
 ## Components
+### ActionCard
+- **Import:** `import { ActionCard } from '@rejoy/design-system'`
+- **Category:** layout | **Platforms:** web, native
+- **Story ID:** `components-actioncard--all-states`
+- **Source:** `src/components/ActionCard/ActionCard.tsx`
+
+Composable card layout combining a Literata title, optional status Badge, description, metadata line, and primary full-width Button action.
+
+**Props:**
+- `title: string`
+- `badge?: ActionCardBadge`
+- `description?: string`
+- `meta?: string`
+- `action?: ActionCardAction`
+- `children?: ReactNode`
+
+**When to use:**
+- Session cards, program cards, and task cards that present a summary with a status pill and single primary action.
+
+**When NOT to use:**
+- Generic content containers without a title/action header pattern (use Card).
+- Dense multi-column records (use a table on web).
+
+**Accessibility:**
+- Delegates button semantics and disabled/busy states to the design-system Button primitive.
+
 ### Alert
 - **Import:** `import { Alert } from '@rejoy/design-system'`
 - **Category:** feedback | **Platforms:** web, native
@@ -216,6 +242,30 @@ Medium-weight body label for form fields, section captions, and status metadata 
 
 **Accessibility:**
 - Maintains readable contrast across light and dark themes via semantic color tokens.
+
+### LoadingScreen
+- **Import:** `import { LoadingScreen } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-loadingscreen--default`
+- **Source:** `src/components/LoadingScreen/LoadingScreen.tsx`
+
+Full-surface Re:Joy loading and splash state with optional custom illustration slot (or Spinner fallback), Wordmark, subtitle, and status text.
+
+**Props:**
+- `subtitle?: string`
+- `statusText?: string`
+- `illustration?: ReactNode`
+- `showWordmark?: boolean`
+
+**When to use:**
+- App boot, auth session hydration, or full-page route transitions across web and mobile.
+
+**When NOT to use:**
+- Inline button submit states (use Button loading prop).
+- Small in-card loading indicators (use Tamagui Spinner).
+
+**Accessibility:**
+- Uses role="status" and aria-live="polite" so screen readers announce loading progress.
 
 ### Modal
 - **Import:** `import { Modal } from '@rejoy/design-system'`
