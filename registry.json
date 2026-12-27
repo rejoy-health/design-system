@@ -497,6 +497,114 @@
       "magicPatternsRef": "shared/rejoy-design-system/components/Modal"
     },
     {
+      "name": "PageHeader",
+      "category": "layout",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Top-of-page header with optional router-agnostic back button, uppercase eyebrow, Literata h1 title, metadata, description, and trailing actions.",
+      "storyId": "components-pageheader--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/PageHeader/PageHeader.tsx",
+      "props": [
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onBack",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Primary header at the top of a page or detail screen."
+      ],
+      "whenNotToUse": [
+        "Subsection headings within a page (use SectionHeading)."
+      ],
+      "a11y": [
+        "Renders a semantic <header> containing an <h1> title on web."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/ScreenHeader"
+    },
+    {
+      "name": "SectionHeading",
+      "category": "typography",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Literata section heading (h2 or h3) with optional muted description and trailing action slot.",
+      "storyId": "components-sectionheading--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/SectionHeading/SectionHeading.tsx",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "level",
+          "type": "2 | 3",
+          "optional": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Opening content groups inside a page or dashboard panel."
+      ],
+      "whenNotToUse": [
+        "Top-of-page h1 titles with breadcrumbs or back navigation (use PageHeader)."
+      ],
+      "a11y": [
+        "Renders semantic h2 or h3 elements on web via the level prop."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/SectionTitle"
+    },
+    {
       "name": "Select",
       "category": "forms",
       "platforms": [
@@ -690,6 +798,45 @@
         "Password toggle exposes an accessible Show/Hide password button."
       ],
       "magicPatternsRef": "shared/rejoy-design-system/components/TextField"
+    },
+    {
+      "name": "Wordmark",
+      "category": "media",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Official Re:Joy brand lockup pairing the circular Juniper/Coral mark with the two-tone Literata wordmark.",
+      "storyId": "components-wordmark--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Wordmark/Wordmark.tsx",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "showMark",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "App shell sidebars, authentication headers, and onboarding splash screens."
+      ],
+      "whenNotToUse": [
+        "Inline mentions of Re:Joy inside body copy (use plain text)."
+      ],
+      "a11y": [
+        "Announces \"Re:Joy\" as an accessible image by default; pass title=\"\" when decorative."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Wordmark"
     }
   ]
 }

@@ -46,6 +46,16 @@ export {
   type ModalSize,
 } from './components/Modal'
 export {
+  PageHeader,
+  pageHeaderMeta,
+  type PageHeaderProps,
+} from './components/PageHeader'
+export {
+  SectionHeading,
+  sectionHeadingMeta,
+  type SectionHeadingProps,
+} from './components/SectionHeading'
+export {
   Select,
   selectMeta,
   type SelectOption,
@@ -72,3 +82,8 @@ export {
   type TextFieldProps,
   type TextFieldRef,
 } from './components/TextField'
+export {
+  Wordmark,
+  wordmarkMeta,
+  type WordmarkProps,
+} from './components/Wordmark'

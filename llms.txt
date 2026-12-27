@@ -23,9 +23,12 @@ alert-circle, arrow-left, arrow-right, calendar, check, check-circle, chevron-do
 - **Icon** (web, native) — Curated cross-platform Lucide icon wrapper using Tamagui semantic color tokens and standardized sizing. [story: `components-icon--gallery`]
 - **Label** (web, native) — Medium-weight body label for form fields, section captions, and status metadata using Inter and semantic tones. [story: `components-label--all-variants`]
 - **Modal** (web, native) — Accessible modal dialog on desktop web that automatically adapts to a swipe-to-dismiss BottomSheet on touch/native platforms via Tamagui Adapt. [story: `components-modal--default`]
+- **PageHeader** (web, native) — Top-of-page header with optional router-agnostic back button, uppercase eyebrow, Literata h1 title, metadata, description, and trailing actions. [story: `components-pageheader--default`]
+- **SectionHeading** (web, native) — Literata section heading (h2 or h3) with optional muted description and trailing action slot. [story: `components-sectionheading--default`]
 - **Select** (web, native) — Typed cross-platform select dropdown with label, hint, and error state that adapts to a BottomSheet picker on touch/native devices. [story: `components-select--default`]
 - **Tabs** (web, native) — Horizontal tab bar with pill (Deep Juniper active) and underline (Coral active indicator) variants, optional leading icon, and Badge count. [story: `components-tabs--all-variants`]
 - **TextField** (web, native) — Unified cross-platform text input and multiline textarea with label, optional indicator, helper hint, validation error state, and built-in password visibility toggle. [story: `components-textfield--all-states`]
+- **Wordmark** (web, native) — Official Re:Joy brand lockup pairing the circular Juniper/Coral mark with the two-tone Literata wordmark. [story: `components-wordmark--default`]
 
 ## Full Reference
 - Machine-readable manifest: `registry.json`

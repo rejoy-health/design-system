@@ -244,6 +244,56 @@ Accessible modal dialog on desktop web that automatically adapts to a swipe-to-d
 - Renders an accessible dialog with labelled title, optional description, Escape-to-close, and labelled Close button.
 - Adapts to a touch-friendly bottom sheet with drag handle on mobile devices.
 
+### PageHeader
+- **Import:** `import { PageHeader } from '@rejoy/design-system'`
+- **Category:** layout | **Platforms:** web, native
+- **Story ID:** `components-pageheader--default`
+- **Source:** `src/components/PageHeader/PageHeader.tsx`
+
+Top-of-page header with optional router-agnostic back button, uppercase eyebrow, Literata h1 title, metadata, description, and trailing actions.
+
+**Props:**
+- `eyebrow?: string`
+- `title: string`
+- `meta?: ReactNode`
+- `description?: string`
+- `actions?: ReactNode`
+- `onBack?: () => void`
+- `backLabel?: string`
+
+**When to use:**
+- Primary header at the top of a page or detail screen.
+
+**When NOT to use:**
+- Subsection headings within a page (use SectionHeading).
+
+**Accessibility:**
+- Renders a semantic <header> containing an <h1> title on web.
+
+### SectionHeading
+- **Import:** `import { SectionHeading } from '@rejoy/design-system'`
+- **Category:** typography | **Platforms:** web, native
+- **Story ID:** `components-sectionheading--default`
+- **Source:** `src/components/SectionHeading/SectionHeading.tsx`
+
+Literata section heading (h2 or h3) with optional muted description and trailing action slot.
+
+**Props:**
+- `title: string`
+- `description?: string`
+- `action?: ReactNode`
+- `level?: 2 | 3`
+- `id?: string`
+
+**When to use:**
+- Opening content groups inside a page or dashboard panel.
+
+**When NOT to use:**
+- Top-of-page h1 titles with breadcrumbs or back navigation (use PageHeader).
+
+**Accessibility:**
+- Renders semantic h2 or h3 elements on web via the level prop.
+
 ### Select
 - **Import:** `import { Select } from '@rejoy/design-system'`
 - **Category:** forms | **Platforms:** web, native
@@ -331,3 +381,25 @@ Unified cross-platform text input and multiline textarea with label, optional in
 - Automatically associates the Label with the input via React.useId() when id is not passed.
 - Marks invalid fields with aria-invalid and announces error text with role="alert".
 - Password toggle exposes an accessible Show/Hide password button.
+
+### Wordmark
+- **Import:** `import { Wordmark } from '@rejoy/design-system'`
+- **Category:** media | **Platforms:** web, native
+- **Story ID:** `components-wordmark--default`
+- **Source:** `src/components/Wordmark/Wordmark.tsx`
+
+Official Re:Joy brand lockup pairing the circular Juniper/Coral mark with the two-tone Literata wordmark.
+
+**Props:**
+- `size?: number`
+- `showMark?: boolean`
+- `title?: string`
+
+**When to use:**
+- App shell sidebars, authentication headers, and onboarding splash screens.
+
+**When NOT to use:**
+- Inline mentions of Re:Joy inside body copy (use plain text).
+
+**Accessibility:**
+- Announces "Re:Joy" as an accessible image by default; pass title="" when decorative.
