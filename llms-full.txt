@@ -1,0 +1,111 @@
+# @rejoy/design-system — Full Reference (v0.0.1)
+
+## Semantic Theme Tokens (Light)
+- `background`: `#FFFFFF`
+- `backgroundApp`: `#F6F7F8`
+- `backgroundSubtle`: `rgba(174, 207, 193, 0.20)`
+- `backgroundHover`: `rgba(174, 207, 193, 0.25)`
+- `backgroundPress`: `rgba(174, 207, 193, 0.40)`
+- `color`: `#0F1720`
+- `colorHeading`: `#1F4D4A`
+- `colorMuted`: `#73697E`
+- `colorDanger`: `#B23D33`
+- `borderColor`: `#AECFC1`
+- `borderColorSubtle`: `rgba(174, 207, 193, 0.60)`
+- `borderColorStrong`: `#1F4D4A`
+- `coral`: `#FF6A5C`
+- `coralHover`: `#E45549`
+- `coralPress`: `#D14539`
+- `coralSoft`: `rgba(255, 106, 92, 0.10)`
+- `coralBorder`: `rgba(255, 106, 92, 0.40)`
+- `onCoral`: `#FFFFFF`
+- `juniper`: `#1F4D4A`
+- `juniperHover`: `#183D3A`
+- `juniperPress`: `#13302E`
+- `onJuniper`: `#FFFFFF`
+- `sandstone`: `#E8DCCB`
+- `apricot`: `#F2B27C`
+- `apricotInk`: `#8A5320`
+
+## Allowed Icon Names
+`alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `eye`, `eye-off`, `info`, `loader`, `log-out`, `plus`, `search`, `settings`, `user`, `video`, `x`
+
+## Components
+### Button
+- **Import:** `import { Button } from '@rejoy/design-system'`
+- **Category:** actions | **Platforms:** web, native
+- **Story ID:** `components-button--all-variants`
+- **Source:** `src/components/Button/Button.tsx`
+
+Primary interactive action control with Re:Joy brand variants, rounded/pill shapes, icon slots, loading spinner, and platform-tuned motion.
+
+**Props:**
+- `children: ReactNode`
+- `variant?: ButtonVariant`
+- `size?: ButtonSize`
+- `shape?: ButtonShape`
+- `fullWidth?: boolean`
+- `disabled?: boolean`
+- `loading?: boolean`
+- `icon?: IconName`
+- `iconAfter?: IconName`
+
+**When to use:**
+- Triggering primary or secondary user actions (submit, confirm, cancel, navigate).
+- Use shape="pill" for patient-app primary CTAs and shape="rounded" (default) for backoffice actions.
+
+**When NOT to use:**
+- Inline text links inside paragraphs (use a Link/Text component instead).
+- Toggling persistent binary state (use Switch or Checkbox).
+
+**Accessibility:**
+- Renders role="button" with keyboard focus-visible ring on web.
+- Sets aria-busy when loading=true and blocks onPress when disabled or loading.
+
+### Icon
+- **Import:** `import { Icon } from '@rejoy/design-system'`
+- **Category:** media | **Platforms:** web, native
+- **Story ID:** `components-icon--gallery`
+- **Source:** `src/components/Icon/Icon.tsx`
+
+Curated cross-platform Lucide icon wrapper using Tamagui semantic color tokens and standardized sizing.
+
+**Props:**
+- `name: IconName`
+- `size?: IconSize`
+- `color?: SemanticColorToken`
+- `strokeWidth?: number`
+- `aria-hidden?: boolean`
+
+**When to use:**
+- Leading or trailing icons inside buttons, inputs, alerts, and navigation items.
+- Status indicators paired with text labels.
+
+**When NOT to use:**
+- Brand illustrations or custom mascot artwork (use dedicated SVG assets).
+- Importing unapproved icon libraries directly inside consumer apps.
+
+**Accessibility:**
+- Defaults to aria-hidden=true because icons are decorative when paired with text.
+- When used as an icon-only control, the parent button must provide an aria-label / accessibilityLabel.
+
+### Label
+- **Import:** `import { Label } from '@rejoy/design-system'`
+- **Category:** typography | **Platforms:** web, native
+- **Story ID:** `components-label--all-variants`
+- **Source:** `src/components/Label/Label.tsx`
+
+Medium-weight body label for form fields, section captions, and status metadata using Inter and semantic tones.
+
+**Props:**
+- Inherits Tamagui styled primitive props (see source).
+
+**When to use:**
+- Form field labels, helper captions (tone="muted"), and inline validation errors (tone="danger").
+
+**When NOT to use:**
+- Page or section headings (use Heading with Literata font).
+- Long-form multi-paragraph body copy.
+
+**Accessibility:**
+- Maintains readable contrast across light and dark themes via semantic color tokens.

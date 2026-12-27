@@ -1,0 +1,51 @@
+import { colorTokens } from '../tokens'
+
+export const lightTheme = {
+  background: colorTokens.white,
+  backgroundApp: colorTokens.cloud,
+  backgroundSubtle: colorTokens.mistSageSubtle,
+  backgroundHover: colorTokens.mistSageHover,
+  backgroundPress: colorTokens.mistSagePress,
+
+  color: colorTokens.ink,
+  colorHeading: colorTokens.deepJuniper,
+  colorMuted: colorTokens.plumGray,
+  colorDanger: colorTokens.error,
+
+  borderColor: colorTokens.mistSage,
+  borderColorSubtle: colorTokens.mistSageBorder,
+  borderColorStrong: colorTokens.deepJuniper,
+
+  coral: colorTokens.coral,
+  coralHover: colorTokens.coralHover,
+  coralPress: colorTokens.coralPress,
+  coralSoft: colorTokens.coralSoft,
+  coralBorder: colorTokens.coralBorder,
+  onCoral: colorTokens.white,
+
+  juniper: colorTokens.deepJuniper,
+  juniperHover: colorTokens.deepJuniperHover,
+  juniperPress: colorTokens.deepJuniperPress,
+  onJuniper: colorTokens.white,
+
+  sandstone: colorTokens.sandstone,
+  apricot: colorTokens.apricot,
+  apricotInk: colorTokens.apricotInk,
+} as const
+
+export const darkTheme = {
+  ...lightTheme,
+  background: '#142024',
+  backgroundApp: '#0F1720',
+  color: '#F6F7F8',
+  colorHeading: '#AECFC1',
+  colorMuted: '#B3ACBC',
+} as const
+
+export const themes = {
+  light: lightTheme,
+  dark: darkTheme,
+} as const
+
+export type DesignSystemTheme = keyof typeof themes
+export type SemanticColorToken = keyof typeof lightTheme

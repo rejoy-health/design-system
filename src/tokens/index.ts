@@ -1,0 +1,69 @@
+export const DESIGN_SYSTEM_VERSION = '0.0.1'
+
+// Re:Joy canonical palette (sourced from Magic Patterns)
+export const colorTokens = {
+  coral: '#FF6A5C',
+  coralHover: '#E45549',
+  coralPress: '#D14539',
+  coralSoft: 'rgba(255, 106, 92, 0.10)',
+  coralBorder: 'rgba(255, 106, 92, 0.40)',
+
+  deepJuniper: '#1F4D4A',
+  deepJuniperHover: '#183D3A',
+  deepJuniperPress: '#13302E',
+
+  mistSage: '#AECFC1',
+  mistSageSubtle: 'rgba(174, 207, 193, 0.20)',
+  mistSageHover: 'rgba(174, 207, 193, 0.25)',
+  mistSagePress: 'rgba(174, 207, 193, 0.40)',
+  mistSageBorder: 'rgba(174, 207, 193, 0.60)',
+
+  sandstone: '#E8DCCB',
+  cloud: '#F6F7F8',
+  white: '#FFFFFF',
+  ink: '#0F1720',
+  plumGray: '#73697E',
+  apricot: '#F2B27C',
+  apricotInk: '#8A5320',
+  error: '#B23D33',
+} as const
+
+export const spaceTokens = {
+  0: 0,
+  1: 4,
+  2: 8,
+  3: 12,
+  4: 16,
+  5: 20,
+  6: 24,
+  7: 28,
+  8: 32,
+} as const
+
+export const sizeTokens = {
+  sm: 32,
+  md: 42,
+  lg: 50,
+} as const
+
+export const radiusTokens = {
+  0: 0,
+  sm: 10,
+  md: 12,
+  lg: 16,
+  pill: 9999,
+} as const
+
+export const zIndexTokens = {
+  sm: 0,
+  md: 100,
+  lg: 200,
+} as const
+
+export const tokens = {
+  color: colorTokens,
+  space: spaceTokens,
+  size: sizeTokens,
+  radius: radiusTokens,
+  zIndex: zIndexTokens,
+} as const

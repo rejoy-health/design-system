@@ -1,0 +1,249 @@
+{
+  "name": "@rejoy/design-system",
+  "version": "0.0.1",
+  "engine": "tamagui-v3",
+  "tokens": {
+    "colors": [
+      "coral",
+      "coralHover",
+      "coralPress",
+      "coralSoft",
+      "coralBorder",
+      "deepJuniper",
+      "deepJuniperHover",
+      "deepJuniperPress",
+      "mistSage",
+      "mistSageSubtle",
+      "mistSageHover",
+      "mistSagePress",
+      "mistSageBorder",
+      "sandstone",
+      "cloud",
+      "white",
+      "ink",
+      "plumGray",
+      "apricot",
+      "apricotInk",
+      "error"
+    ],
+    "semanticColors": [
+      "background",
+      "backgroundApp",
+      "backgroundSubtle",
+      "backgroundHover",
+      "backgroundPress",
+      "color",
+      "colorHeading",
+      "colorMuted",
+      "colorDanger",
+      "borderColor",
+      "borderColorSubtle",
+      "borderColorStrong",
+      "coral",
+      "coralHover",
+      "coralPress",
+      "coralSoft",
+      "coralBorder",
+      "onCoral",
+      "juniper",
+      "juniperHover",
+      "juniperPress",
+      "onJuniper",
+      "sandstone",
+      "apricot",
+      "apricotInk"
+    ],
+    "space": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "radius": [
+      "0",
+      "sm",
+      "md",
+      "lg",
+      "pill"
+    ]
+  },
+  "icons": [
+    "alert-circle",
+    "arrow-left",
+    "arrow-right",
+    "calendar",
+    "check",
+    "check-circle",
+    "chevron-down",
+    "chevron-left",
+    "chevron-right",
+    "eye",
+    "eye-off",
+    "info",
+    "loader",
+    "log-out",
+    "plus",
+    "search",
+    "settings",
+    "user",
+    "video",
+    "x"
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "category": "actions",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Primary interactive action control with Re:Joy brand variants, rounded/pill shapes, icon slots, loading spinner, and platform-tuned motion.",
+      "storyId": "components-button--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "ButtonSize",
+          "optional": true
+        },
+        {
+          "name": "shape",
+          "type": "ButtonShape",
+          "optional": true
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "optional": true
+        },
+        {
+          "name": "iconAfter",
+          "type": "IconName",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Triggering primary or secondary user actions (submit, confirm, cancel, navigate).",
+        "Use shape=\"pill\" for patient-app primary CTAs and shape=\"rounded\" (default) for backoffice actions."
+      ],
+      "whenNotToUse": [
+        "Inline text links inside paragraphs (use a Link/Text component instead).",
+        "Toggling persistent binary state (use Switch or Checkbox)."
+      ],
+      "a11y": [
+        "Renders role=\"button\" with keyboard focus-visible ring on web.",
+        "Sets aria-busy when loading=true and blocks onPress when disabled or loading."
+      ]
+    },
+    {
+      "name": "Icon",
+      "category": "media",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Curated cross-platform Lucide icon wrapper using Tamagui semantic color tokens and standardized sizing.",
+      "storyId": "components-icon--gallery",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Icon/Icon.tsx",
+      "props": [
+        {
+          "name": "name",
+          "type": "IconName",
+          "optional": false
+        },
+        {
+          "name": "size",
+          "type": "IconSize",
+          "optional": true
+        },
+        {
+          "name": "color",
+          "type": "SemanticColorToken",
+          "optional": true
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Leading or trailing icons inside buttons, inputs, alerts, and navigation items.",
+        "Status indicators paired with text labels."
+      ],
+      "whenNotToUse": [
+        "Brand illustrations or custom mascot artwork (use dedicated SVG assets).",
+        "Importing unapproved icon libraries directly inside consumer apps."
+      ],
+      "a11y": [
+        "Defaults to aria-hidden=true because icons are decorative when paired with text.",
+        "When used as an icon-only control, the parent button must provide an aria-label / accessibilityLabel."
+      ]
+    },
+    {
+      "name": "Label",
+      "category": "typography",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Medium-weight body label for form fields, section captions, and status metadata using Inter and semantic tones.",
+      "storyId": "components-label--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Label/Label.tsx",
+      "props": [],
+      "whenToUse": [
+        "Form field labels, helper captions (tone=\"muted\"), and inline validation errors (tone=\"danger\")."
+      ],
+      "whenNotToUse": [
+        "Page or section headings (use Heading with Literata font).",
+        "Long-form multi-paragraph body copy."
+      ],
+      "a11y": [
+        "Maintains readable contrast across light and dark themes via semantic color tokens."
+      ]
+    }
+  ]
+}
