@@ -65,10 +65,28 @@ export const zIndexTokens = {
   lg: 200,
 } as const
 
+export const fontTokens = {
+  heading: "'Literata', Georgia, serif",
+  body: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+} as const
+
+export const fontFaceTokens = {
+  heading: 'Literata_400Regular',
+  headingMedium: 'Literata_500Medium',
+  headingSemiBold: 'Literata_600SemiBold',
+  headingItalic: 'Literata_400Regular_Italic',
+  body: 'Inter_400Regular',
+  bodyMedium: 'Inter_500Medium',
+  bodySemiBold: 'Inter_600SemiBold',
+  bodyBold: 'Inter_700Bold',
+} as const
+
 export const tokens = {
   color: colorTokens,
   space: spaceTokens,
   size: sizeTokens,
   radius: radiusTokens,
   zIndex: zIndexTokens,
+  font: fontTokens,
+  fontFace: fontFaceTokens,
 } as const

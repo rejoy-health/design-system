@@ -30,7 +30,7 @@
 
 @theme {
   --font-heading: 'Literata', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   --color-coral: var(--rejoy-coral);
   --color-coral-hover: var(--rejoy-coral-hover);

@@ -3,6 +3,8 @@ import path from 'node:path'
 import { darkTheme, lightTheme } from '../src/themes'
 import {
   colorTokens,
+  fontFaceTokens,
+  fontTokens,
   radiusTokens,
   sizeTokens,
   spaceTokens,
@@ -36,6 +38,8 @@ function buildDtcgTokens() {
     size: mapGroup(sizeTokens, 'dimension', 'px'),
     radius: mapGroup(radiusTokens, 'dimension', 'px'),
     zIndex: mapGroup(zIndexTokens, 'number'),
+    font: mapGroup(fontTokens, 'fontFamily'),
+    fontFace: mapGroup(fontFaceTokens, 'fontFamily'),
     theme: {
       light: mapGroup(lightTheme, 'color'),
       dark: mapGroup(darkTheme, 'color'),
@@ -62,8 +66,8 @@ ${rootVars}
 }
 
 @theme {
-  --font-heading: 'Literata', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: ${fontTokens.heading};
+  --font-body: ${fontTokens.body};
 
 ${themeVars}
 

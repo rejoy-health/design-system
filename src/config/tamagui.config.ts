@@ -1,10 +1,10 @@
 import { createFont, createTamagui, createTokens } from 'tamagui'
 import { animations } from '../motion'
 import { themes } from '../themes'
-import { tokens as rawTokens } from '../tokens'
+import { fontFaceTokens, fontTokens, tokens as rawTokens } from '../tokens'
 
 const bodyFont = createFont({
-  family: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
+  family: fontTokens.body,
   size: {
     xs: 12,
     sm: 13,
@@ -29,10 +29,16 @@ const bodyFont = createFont({
     md: 0,
     lg: -0.1,
   },
+  face: {
+    400: { normal: fontFaceTokens.body },
+    500: { normal: fontFaceTokens.bodyMedium },
+    600: { normal: fontFaceTokens.bodySemiBold },
+    700: { normal: fontFaceTokens.bodyBold },
+  },
 })
 
 const headingFont = createFont({
-  family: 'Literata, Georgia, serif',
+  family: fontTokens.heading,
   size: {
     sm: 18,
     md: 22,
@@ -55,6 +61,11 @@ const headingFont = createFont({
     md: -0.2,
     lg: -0.3,
     xl: -0.4,
+  },
+  face: {
+    400: { normal: fontFaceTokens.heading, italic: fontFaceTokens.headingItalic },
+    500: { normal: fontFaceTokens.headingMedium },
+    600: { normal: fontFaceTokens.headingSemiBold },
   },
 })
 

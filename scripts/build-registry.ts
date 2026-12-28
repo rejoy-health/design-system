@@ -4,7 +4,15 @@ import ts from 'typescript'
 import { ICON_NAMES } from '../src/components/Icon/Icon.types'
 import type { ComponentMeta } from '../src/meta/types'
 import { lightTheme } from '../src/themes'
-import { DESIGN_SYSTEM_VERSION, colorTokens, radiusTokens, sizeTokens, spaceTokens } from '../src/tokens'
+import {
+  DESIGN_SYSTEM_VERSION,
+  colorTokens,
+  fontFaceTokens,
+  fontTokens,
+  radiusTokens,
+  sizeTokens,
+  spaceTokens,
+} from '../src/tokens'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const COMPONENTS_DIR = path.join(ROOT, 'src', 'components')
@@ -113,6 +121,8 @@ async function main() {
       space: Object.keys(spaceTokens),
       size: Object.keys(sizeTokens),
       radius: Object.keys(radiusTokens),
+      fonts: Object.keys(fontTokens),
+      fontFaces: Object.keys(fontFaceTokens),
     },
     icons: [...ICON_NAMES],
     components,

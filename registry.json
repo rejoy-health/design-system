@@ -86,6 +86,20 @@
       "md",
       "lg",
       "pill"
+    ],
+    "fonts": [
+      "heading",
+      "body"
+    ],
+    "fontFaces": [
+      "heading",
+      "headingMedium",
+      "headingSemiBold",
+      "headingItalic",
+      "body",
+      "bodyMedium",
+      "bodySemiBold",
+      "bodyBold"
     ]
   },
   "icons": [
