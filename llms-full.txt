@@ -32,9 +32,11 @@
 - `apricotBorder`: `rgba(242, 178, 124, 0.60)`
 - `apricotInk`: `#8A5320`
 - `scrim`: `rgba(15, 23, 32, 0.40)`
+- `callSurface`: `#19232E`
+- `onDark`: `#FFFFFF`
 
 ## Allowed Icon Names
-`alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `eye`, `eye-off`, `info`, `loader`, `log-out`, `plus`, `search`, `settings`, `user`, `video`, `x`
+`alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `calendar-plus`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `copy`, `eye`, `eye-off`, `home`, `info`, `layers`, `loader`, `log-out`, `menu`, `mic`, `mic-off`, `pencil`, `phone-off`, `play`, `plus`, `refresh-cw`, `search`, `settings`, `shield-check`, `square`, `trash`, `user`, `user-plus`, `users`, `video`, `video-off`, `volume-2`, `wrench`, `x`, `x-circle`
 
 ## Components
 ### ActionCard
@@ -195,6 +197,78 @@ Primary Re:Joy content surface with rounded-2xl corners, configurable padding (n
 **Accessibility:**
 - When interactive is enabled with an onPress handler, provide role="button" and an accessible label.
 
+### Divider
+- **Import:** `import { Divider } from '@rejoy/design-system'`
+- **Category:** layout | **Platforms:** web, native
+- **Story ID:** `components-divider--all-variants`
+- **Source:** `src/components/Divider/Divider.tsx`
+
+Horizontal separator line using subtle Mist Sage border token, with an optional centered muted text label.
+
+**Props:**
+- `label?: string`
+
+**When to use:**
+- Separating authentication methods (e.g., Google sign-in vs email/password).
+- Dividing content sections inside cards or drawers.
+
+**When NOT to use:**
+- Adding whitespace between elements without a visual rule (use stack gap tokens instead).
+
+**Accessibility:**
+- Centered label uses readable muted contrast against the light background.
+
+### EmptyState
+- **Import:** `import { EmptyState } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-emptystate--all-variants`
+- **Source:** `src/components/EmptyState/EmptyState.tsx`
+
+Centered empty, error, or lobby state block with optional custom illustration or icon, Literata title, muted description, and primary/secondary actions.
+
+**Props:**
+- `illustration?: ReactNode`
+- `icon?: IconName`
+- `title: string`
+- `description?: string`
+- `tone?: 'default' | 'danger'`
+- `action?: EmptyStateAction`
+- `secondaryAction?: EmptyStateAction`
+
+**When to use:**
+- Empty lists, schedule states, error fallbacks with retry buttons, and pre-join lobby screens.
+
+**When NOT to use:**
+- Inline form or page banners (use Alert).
+- Full-screen splash or auth loading states (use LoadingScreen).
+
+**Accessibility:**
+- Uses semantic heading and body contrast tokens; action buttons inherit full Button accessibility.
+
+### GoogleButton
+- **Import:** `import { GoogleButton } from '@rejoy/design-system'`
+- **Category:** actions | **Platforms:** web, native
+- **Story ID:** `components-googlebutton--all-variants`
+- **Source:** `src/components/GoogleButton/GoogleButton.tsx`
+
+Branded Google OAuth sign-in button with official multi-color Google G mark, quiet Re:Joy surface, and loading state.
+
+**Props:**
+- `label?: string`
+- `loading?: boolean`
+- `disabled?: boolean`
+- `fullWidth?: boolean`
+- `onPress?: () => void`
+
+**When to use:**
+- Sign-in and sign-up flows across both patient-app and backoffice-app.
+
+**When NOT to use:**
+- Generic secondary or quiet actions (use Button variant="quiet").
+
+**Accessibility:**
+- Exposes accessible button role, label, disabled, and busy states via Button.
+
 ### Icon
 - **Import:** `import { Icon } from '@rejoy/design-system'`
 - **Category:** media | **Platforms:** web, native
@@ -319,6 +393,26 @@ Top-of-page header with optional router-agnostic back button, uppercase eyebrow,
 
 **Accessibility:**
 - Renders a semantic <header> containing an <h1> title on web.
+
+### PasswordRequirements
+- **Import:** `import { PasswordRequirements } from '@rejoy/design-system'`
+- **Category:** forms | **Platforms:** web, native
+- **Story ID:** `components-passwordrequirements--all-variants`
+- **Source:** `src/components/PasswordRequirements/PasswordRequirements.tsx`
+
+Live password validation checklist displaying pending and satisfied rules with semantic Deep Juniper check indicators.
+
+**Props:**
+- `rules: readonly PasswordRuleItem[]`
+
+**When to use:**
+- Account sign-up and invite-acceptance password creation forms.
+
+**When NOT to use:**
+- Single-line field hints (use TextField hint prop).
+
+**Accessibility:**
+- Communicates pass state with both iconography and weight/color shift.
 
 ### SectionHeading
 - **Import:** `import { SectionHeading } from '@rejoy/design-system'`

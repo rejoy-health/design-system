@@ -5,6 +5,16 @@ export * from './config'
 export type { ComponentCategory, ComponentMeta, ComponentPlatform } from './meta/types'
 
 export {
+  Paragraph,
+  ScrollView,
+  Spinner,
+  Text,
+  View,
+  XStack,
+  YStack,
+} from 'tamagui'
+
+export {
   ActionCard,
   actionCardMeta,
   type ActionCardAction,
@@ -45,6 +55,22 @@ export {
   type CardProps,
   type CardVariant,
 } from './components/Card'
+export {
+  Divider,
+  dividerMeta,
+  type DividerProps,
+} from './components/Divider'
+export {
+  EmptyState,
+  emptyStateMeta,
+  type EmptyStateAction,
+  type EmptyStateProps,
+} from './components/EmptyState'
+export {
+  GoogleButton,
+  googleButtonMeta,
+  type GoogleButtonProps,
+} from './components/GoogleButton'
 export { Label, labelMeta, type LabelProps } from './components/Label'
 export {
   LoadingScreen,
@@ -62,6 +88,12 @@ export {
   pageHeaderMeta,
   type PageHeaderProps,
 } from './components/PageHeader'
+export {
+  PasswordRequirements,
+  passwordRequirementsMeta,
+  type PasswordRequirementsProps,
+  type PasswordRuleItem,
+} from './components/PasswordRequirements'
 export {
   SectionHeading,
   sectionHeadingMeta,

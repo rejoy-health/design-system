@@ -31,6 +31,12 @@ export const colorTokens = {
   apricotInk: '#8A5320',
   error: '#B23D33',
   scrim: 'rgba(15, 23, 32, 0.40)',
+  callSurface: '#19232E',
+
+  googleRed: '#EA4335',
+  googleBlue: '#4285F4',
+  googleYellow: '#FBBC05',
+  googleGreen: '#34A853',
 } as const
 
 export const spaceTokens = {

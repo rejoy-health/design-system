@@ -29,7 +29,12 @@
       "apricotBorder",
       "apricotInk",
       "error",
-      "scrim"
+      "scrim",
+      "callSurface",
+      "googleRed",
+      "googleBlue",
+      "googleYellow",
+      "googleGreen"
     ],
     "semanticColors": [
       "background",
@@ -62,7 +67,9 @@
       "apricotSoft",
       "apricotBorder",
       "apricotInk",
-      "scrim"
+      "scrim",
+      "callSurface",
+      "onDark"
     ],
     "space": [
       "0",
@@ -107,22 +114,42 @@
     "arrow-left",
     "arrow-right",
     "calendar",
+    "calendar-plus",
     "check",
     "check-circle",
     "chevron-down",
     "chevron-left",
     "chevron-right",
+    "copy",
     "eye",
     "eye-off",
+    "home",
     "info",
+    "layers",
     "loader",
     "log-out",
+    "menu",
+    "mic",
+    "mic-off",
+    "pencil",
+    "phone-off",
+    "play",
     "plus",
+    "refresh-cw",
     "search",
     "settings",
+    "shield-check",
+    "square",
+    "trash",
     "user",
+    "user-plus",
+    "users",
     "video",
-    "x"
+    "video-off",
+    "volume-2",
+    "wrench",
+    "x",
+    "x-circle"
   ],
   "components": [
     {
@@ -436,6 +463,142 @@
       "magicPatternsRef": "shared/rejoy-design-system/components/Card"
     },
     {
+      "name": "Divider",
+      "category": "layout",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Horizontal separator line using subtle Mist Sage border token, with an optional centered muted text label.",
+      "storyId": "components-divider--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Divider/Divider.tsx",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Separating authentication methods (e.g., Google sign-in vs email/password).",
+        "Dividing content sections inside cards or drawers."
+      ],
+      "whenNotToUse": [
+        "Adding whitespace between elements without a visual rule (use stack gap tokens instead)."
+      ],
+      "a11y": [
+        "Centered label uses readable muted contrast against the light background."
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "category": "feedback",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Centered empty, error, or lobby state block with optional custom illustration or icon, Literata title, muted description, and primary/secondary actions.",
+      "storyId": "components-emptystate--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/EmptyState/EmptyState.tsx",
+      "props": [
+        {
+          "name": "illustration",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "tone",
+          "type": "'default' | 'danger'",
+          "optional": true
+        },
+        {
+          "name": "action",
+          "type": "EmptyStateAction",
+          "optional": true
+        },
+        {
+          "name": "secondaryAction",
+          "type": "EmptyStateAction",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Empty lists, schedule states, error fallbacks with retry buttons, and pre-join lobby screens."
+      ],
+      "whenNotToUse": [
+        "Inline form or page banners (use Alert).",
+        "Full-screen splash or auth loading states (use LoadingScreen)."
+      ],
+      "a11y": [
+        "Uses semantic heading and body contrast tokens; action buttons inherit full Button accessibility."
+      ]
+    },
+    {
+      "name": "GoogleButton",
+      "category": "actions",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Branded Google OAuth sign-in button with official multi-color Google G mark, quiet Re:Joy surface, and loading state.",
+      "storyId": "components-googlebutton--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/GoogleButton/GoogleButton.tsx",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onPress",
+          "type": "() => void",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Sign-in and sign-up flows across both patient-app and backoffice-app."
+      ],
+      "whenNotToUse": [
+        "Generic secondary or quiet actions (use Button variant=\"quiet\")."
+      ],
+      "a11y": [
+        "Exposes accessible button role, label, disabled, and busy states via Button."
+      ]
+    },
+    {
       "name": "Icon",
       "category": "media",
       "platforms": [
@@ -667,6 +830,34 @@
         "Renders a semantic <header> containing an <h1> title on web."
       ],
       "magicPatternsRef": "shared/rejoy-design-system/components/ScreenHeader"
+    },
+    {
+      "name": "PasswordRequirements",
+      "category": "forms",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Live password validation checklist displaying pending and satisfied rules with semantic Deep Juniper check indicators.",
+      "storyId": "components-passwordrequirements--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/PasswordRequirements/PasswordRequirements.tsx",
+      "props": [
+        {
+          "name": "rules",
+          "type": "readonly PasswordRuleItem[]",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "Account sign-up and invite-acceptance password creation forms."
+      ],
+      "whenNotToUse": [
+        "Single-line field hints (use TextField hint prop)."
+      ],
+      "a11y": [
+        "Communicates pass state with both iconography and weight/color shift."
+      ]
     },
     {
       "name": "SectionHeading",

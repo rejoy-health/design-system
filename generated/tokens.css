@@ -26,6 +26,11 @@
   --rejoy-apricot-ink: #8A5320;
   --rejoy-error: #B23D33;
   --rejoy-scrim: rgba(15, 23, 32, 0.40);
+  --rejoy-call-surface: #19232E;
+  --rejoy-google-red: #EA4335;
+  --rejoy-google-blue: #4285F4;
+  --rejoy-google-yellow: #FBBC05;
+  --rejoy-google-green: #34A853;
 }
 
 @theme {
@@ -58,6 +63,11 @@
   --color-apricot-ink: var(--rejoy-apricot-ink);
   --color-error: var(--rejoy-error);
   --color-scrim: var(--rejoy-scrim);
+  --color-call-surface: var(--rejoy-call-surface);
+  --color-google-red: var(--rejoy-google-red);
+  --color-google-blue: var(--rejoy-google-blue);
+  --color-google-yellow: var(--rejoy-google-yellow);
+  --color-google-green: var(--rejoy-google-green);
 
   --radius-0: 0px;
   --radius-sm: 10px;

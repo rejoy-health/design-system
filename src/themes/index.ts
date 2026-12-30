@@ -37,6 +37,8 @@ export const lightTheme = {
   apricotBorder: colorTokens.apricotBorder,
   apricotInk: colorTokens.apricotInk,
   scrim: colorTokens.scrim,
+  callSurface: colorTokens.callSurface,
+  onDark: colorTokens.white,
 } as const
 
 export const darkTheme = {

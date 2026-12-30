@@ -2,6 +2,18 @@
 
 This repository is the shared Tamagui v3 design system for `backoffice-app` (Vite + React 19) and `patient-app` (Expo + React Native). Every component must work cleanly on both platforms unless explicitly scoped to `src/web/` or `src/native/`.
 
+## 0. Architecture, Ownership & Workflow
+- **Role**: Primary dev ↔ designer communication surface and visual source of truth for `backoffice-app` and `patient-app`. Reusable domain blocks are welcome as long as they stay purely presentational.
+- **Target Workflow**:
+  1. Designer defines/reviews components in `design-system` (connected to Magic Patterns).
+  2. Designer assembles pages and flows in **Magic Patterns** using those components.
+  3. Frontend engineers implement pages in `backoffice-app` / `patient-app`.
+- **Ownership Boundary**:
+  - **`design-system` owns**: Tokens, layout primitives, UI primitives, and reusable domain blocks — strictly presentational (props-only; no data fetching, routing, or app state) with comprehensive, predictable prop APIs for Magic Patterns.
+  - **Frontends (`backoffice-app`, `patient-app`) own**: Page-level composition, conditional flows, routing, state, and data wiring — composed strictly from `@rejoy/design-system` with no ad-hoc styling or local component rewrites.
+- **Grey-Zone Rule**: Default to adding missing variants, states, or reusable sub-patterns in `design-system` rather than patching locally in an app. Keep one-off page layouts out of `design-system` so the Magic Patterns catalog stays focused.
+- **DS-First Loop**: When implementing a new page, extract any missing variant or reusable sub-pattern into `design-system` before wiring the page in the frontend.
+
 ## 1. Read First
 Before creating or editing components, inspect:
 - `llms.txt` (compact index of tokens, icons, and components)
