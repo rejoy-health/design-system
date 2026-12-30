@@ -52,3 +52,7 @@ Run:
 npm run check
 ```
 This enforces `verify:structure`, `generate` (`tokens.json`, `tokens.css`, `registry.json`, `llms.txt`, `llms-full.txt`), `lint`, `typecheck`, `test`, and `build` (web + native).
+
+## Testing Methodology
+- Keep component tests lightweight and contract-focused (render under `RejoyThemeProvider`, key interaction callbacks, zero `console.warn`/`console.error` enforced by `src/test/setup.ts`) rather than brittle style/markup snapshots.
+- Structural and Tamagui v3 invariants (exports, required files, no numeric `lineHeight`, no `fontFamily="$heading"`) are enforced automatically by `npm run verify:structure` and `.githooks/pre-commit`.
