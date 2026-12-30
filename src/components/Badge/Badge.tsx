@@ -11,6 +11,7 @@ const BadgeFrame = styled(View, {
   alignItems: 'center',
   justifyContent: 'center',
   alignSelf: 'flex-start',
+  display: 'web:inline-flex',
   gap: 6,
   paddingHorizontal: 10,
   paddingVertical: 3,
