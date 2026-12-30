@@ -1,12 +1,6 @@
 import type { ReactNode } from 'react'
-import { Spinner, Text, View, XStack, styled } from 'tamagui'
+import { Spinner, Text, View, XStack, useTheme } from 'tamagui'
 import { Card } from '../../components/Card'
-
-const TableWrapper = styled(View, {
-  name: 'DataTableWrapper',
-  width: '100%',
-  overflow: 'scroll',
-})
 
 export interface DataTableColumn<T> {
   key: string
@@ -34,6 +28,9 @@ export function DataTable<T>({
   loading = false,
   emptyMessage = 'No records found.',
 }: DataTableProps<T>) {
+  const theme = useTheme()
+  const borderSubtle = theme.borderColorSubtle?.val
+
   return (
     <Card padding="none" overflow="hidden">
       {toolbar ? (
@@ -49,7 +46,7 @@ export function DataTable<T>({
         </XStack>
       ) : null}
 
-      <TableWrapper>
+      <div style={{ width: '100%', overflowX: 'auto' }}>
         {loading && rows.length === 0 ? (
           <View alignItems="center" justifyContent="center" paddingVertical="$8">
             <Spinner size="small" color="colorMuted" />
@@ -61,20 +58,16 @@ export function DataTable<T>({
             </Text>
           </View>
         ) : (
-          <View render="table" width="100%" style={{ borderCollapse: 'collapse' }}>
-            <View render="thead">
-              <View
-                render="tr"
-                borderBottomWidth={1}
-                borderBottomColor="borderColorSubtle"
-              >
+          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+            <thead>
+              <tr style={{ borderBottom: `1px solid ${borderSubtle}` }}>
                 {columns.map((col) => (
-                  <View
+                  <th
                     key={col.key}
-                    render="th"
-                    paddingHorizontal="$4"
-                    paddingVertical="$3"
-                    style={{ textAlign: col.align ?? 'left' }}
+                    style={{
+                      padding: '12px 16px',
+                      textAlign: col.align ?? 'left',
+                    }}
                   >
                     <Text
                       fontFamily="$body"
@@ -87,38 +80,37 @@ export function DataTable<T>({
                     >
                       {col.header}
                     </Text>
-                  </View>
+                  </th>
                 ))}
-              </View>
-            </View>
-            <View render="tbody">
+              </tr>
+            </thead>
+            <tbody>
               {rows.map((row, idx) => (
-                <View
+                <tr
                   key={getRowKey(row)}
-                  render="tr"
-                  borderBottomWidth={idx === rows.length - 1 ? 0 : 1}
-                  borderBottomColor="borderColorSubtle"
+                  style={{
+                    borderBottom:
+                      idx === rows.length - 1 ? 'none' : `1px solid ${borderSubtle}`,
+                  }}
                 >
                   {columns.map((col) => (
-                    <View
+                    <td
                       key={col.key}
-                      render="td"
-                      paddingHorizontal="$4"
-                      paddingVertical={14}
                       style={{
+                        padding: '14px 16px',
                         textAlign: col.align ?? 'left',
                         verticalAlign: 'middle',
                       }}
                     >
                       {col.render(row)}
-                    </View>
+                    </td>
                   ))}
-                </View>
+                </tr>
               ))}
-            </View>
-          </View>
+            </tbody>
+          </table>
         )}
-      </TableWrapper>
+      </div>
 
       {footer}
     </Card>

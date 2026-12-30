@@ -42,9 +42,9 @@ export function ActionCard({
         <XStack alignItems="flex-start" justifyContent="space-between" gap="$3">
           <Text
             flex={1}
-            fontFamily="$heading"
-            fontSize={20}
-            lineHeight={26}
+            fontFamily="heading"
+            fontSize="$md"
+            lineHeight="$md"
             fontWeight="500"
             color="colorHeading"
           >
@@ -64,8 +64,8 @@ export function ActionCard({
         {meta ? (
           <Text
             fontFamily="$body"
-            fontSize={13}
-            lineHeight={18}
+            fontSize="$sm"
+            lineHeight="$sm"
             fontWeight="500"
             color="colorMuted"
           >

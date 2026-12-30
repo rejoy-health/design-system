@@ -28,9 +28,9 @@ export function SectionHeading({
         <Text
           id={id}
           render={level === 2 ? 'h2' : 'h3'}
-          fontFamily="$heading"
-          fontSize={level === 2 ? 22 : 18}
-          lineHeight={level === 2 ? 28 : 24}
+          fontFamily="heading"
+          fontSize={level === 2 ? '$md' : '$sm'}
+          lineHeight={level === 2 ? '$md' : '$sm'}
           color="colorHeading"
         >
           {title}

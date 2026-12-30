@@ -93,7 +93,7 @@ export function Modal({
             <XStack alignItems="center" justifyContent="space-between" gap="$4">
               <Dialog.Title asChild>
                 <Text
-                  fontFamily="$heading"
+                  fontFamily="heading"
                   fontSize="$xl"
                   lineHeight="$xl"
                   color="colorHeading"

@@ -13,8 +13,11 @@ export const lightTheme = {
   colorDanger: colorTokens.error,
 
   borderColor: colorTokens.mistSage,
+  borderColorHover: colorTokens.mistSage,
+  borderColorFocus: colorTokens.deepJuniper,
   borderColorSubtle: colorTokens.mistSageBorder,
   borderColorStrong: colorTokens.deepJuniper,
+  outlineColor: colorTokens.mistSage,
 
   coral: colorTokens.coral,
   coralHover: colorTokens.coralHover,

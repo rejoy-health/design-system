@@ -38,16 +38,16 @@ export function Wordmark({
         </Svg>
       ) : null}
       <Text
-        fontFamily="$heading"
-        fontSize={22}
-        lineHeight={24}
+        fontFamily="heading"
+        fontSize="$md"
+        lineHeight="$sm"
         fontWeight="500"
         letterSpacing={-0.3}
       >
-        <Text fontFamily="$heading" color="juniper">
+        <Text fontFamily="heading" color="juniper">
           Re:
         </Text>
-        <Text fontFamily="$heading" color="coral">
+        <Text fontFamily="heading" color="coral">
           Joy
         </Text>
       </Text>

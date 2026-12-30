@@ -75,9 +75,9 @@ export function PageHeader({
 
           <Text
             render="h1"
-            fontFamily="$heading"
-            fontSize={32}
-            lineHeight={38}
+            fontFamily="heading"
+            fontSize="$xl"
+            lineHeight="$xl"
             color="colorHeading"
           >
             {title}
@@ -92,8 +92,8 @@ export function PageHeader({
               marginTop="$3"
               maxWidth={768}
               fontFamily="$body"
-              fontSize={15}
-              lineHeight={24}
+              fontSize="$lg"
+              lineHeight="$lg"
               color="color"
             >
               {description}

@@ -78,9 +78,9 @@ export function Drawer({ open, title, icon, onClose, children }: DrawerProps) {
           <XStack alignItems="center" gap="$2">
             {icon ? <Icon name={icon} size="sm" color="colorHeading" /> : null}
             <Text
-              fontFamily="$heading"
-              fontSize={18}
-              lineHeight={24}
+              fontFamily="heading"
+              fontSize="$sm"
+              lineHeight="$sm"
               fontWeight="500"
               color="$colorHeading"
             >

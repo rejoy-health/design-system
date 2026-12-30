@@ -6,6 +6,7 @@ import {
   View,
   XStack,
   YStack,
+  isWeb,
   styled,
   type GetProps,
 } from 'tamagui'
@@ -54,6 +55,8 @@ const BareInput = styled(TamaguiInput, {
   flex: 1,
   minWidth: 0,
   borderWidth: 0,
+  borderColor: 'transparent',
+  outlineColor: 'transparent',
   backgroundColor: 'transparent',
   paddingHorizontal: 0,
   paddingVertical: 10,
@@ -70,6 +73,8 @@ const BareTextArea = styled(TamaguiTextArea, {
   flex: 1,
   minWidth: 0,
   borderWidth: 0,
+  borderColor: 'transparent',
+  outlineColor: 'transparent',
   backgroundColor: 'transparent',
   paddingHorizontal: 0,
   paddingVertical: '$1',
@@ -184,6 +189,9 @@ export function TextField({
             id={fieldId}
             disabled={disabled}
             secureTextEntry={Boolean(secureTextEntry && !revealed)}
+            {...(isWeb && secureTextEntry
+              ? ({ type: revealed ? 'text' : 'password' } as Record<string, unknown>)
+              : {})}
             aria-invalid={Boolean(error) || undefined}
             onFocus={(e) => {
               setFocused(true)

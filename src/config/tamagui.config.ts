@@ -77,10 +77,25 @@ const tamaguiTokens = createTokens({
   zIndex: rawTokens.zIndex,
 })
 
+const withTamaguiAliases = <T extends typeof themes.light | typeof themes.dark>(t: T) => ({
+  ...t,
+  'background-hover': t.backgroundHover,
+  'background-press': t.backgroundPress,
+  'background-focus': t.backgroundHover,
+  'border-color': t.borderColor,
+  'border-color-hover': t.borderColorHover,
+  'border-color-focus': t.borderColorFocus,
+  'outline-color': t.outlineColor,
+  'shadow-color': t.scrim,
+})
+
 export const tamaguiConfig = createTamagui({
   animations,
   tokens: tamaguiTokens,
-  themes,
+  themes: {
+    light: withTamaguiAliases(themes.light),
+    dark: withTamaguiAliases(themes.dark),
+  },
   fonts: {
     body: bodyFont,
     heading: headingFont,

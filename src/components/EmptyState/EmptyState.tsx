@@ -65,9 +65,9 @@ export function EmptyState({
       ) : null}
 
       <Text
-        fontFamily="$heading"
-        fontSize={20}
-        lineHeight={26}
+        fontFamily="heading"
+        fontSize="$md"
+        lineHeight="$md"
         fontWeight="500"
         color={tone === 'danger' ? '$colorDanger' : '$colorHeading'}
         textAlign="center"
@@ -79,7 +79,7 @@ export function EmptyState({
         <Text
           fontFamily="$body"
           fontSize="$md"
-          lineHeight={22}
+          lineHeight="$md"
           color="$colorMuted"
           textAlign="center"
           maxWidth={340}

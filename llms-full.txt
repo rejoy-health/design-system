@@ -11,8 +11,11 @@
 - `colorMuted`: `#73697E`
 - `colorDanger`: `#B23D33`
 - `borderColor`: `#AECFC1`
+- `borderColorHover`: `#AECFC1`
+- `borderColorFocus`: `#1F4D4A`
 - `borderColorSubtle`: `rgba(174, 207, 193, 0.60)`
 - `borderColorStrong`: `#1F4D4A`
+- `outlineColor`: `#AECFC1`
 - `coral`: `#FF6A5C`
 - `coralHover`: `#E45549`
 - `coralPress`: `#D14539`
