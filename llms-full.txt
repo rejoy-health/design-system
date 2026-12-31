@@ -3,6 +3,7 @@
 ## Semantic Theme Tokens (Light)
 - `background`: `#FFFFFF`
 - `backgroundApp`: `#F6F7F8`
+- `screenHeaderSurface`: `rgba(246, 247, 248, 0.80)`
 - `backgroundSubtle`: `rgba(174, 207, 193, 0.20)`
 - `backgroundHover`: `rgba(174, 207, 193, 0.25)`
 - `backgroundPress`: `rgba(174, 207, 193, 0.40)`
@@ -718,7 +719,7 @@ Read-only accessible position indicator distinct from full step progress.
 - **Story ID:** `components-pageheader--default`
 - **Source:** `src/components/PageHeader/PageHeader.tsx`
 
-Top-of-page header with optional router-agnostic back button, uppercase eyebrow, Literata h1 title, metadata, description, and trailing actions.
+Page heading with an optional back action, eyebrow, title, metadata and trailing actions. Use screen for a compact navigation header with a muted title or custom centre content.
 
 **Props:**
 - `eyebrow?: string`
@@ -728,15 +729,22 @@ Top-of-page header with optional router-agnostic back button, uppercase eyebrow,
 - `actions?: ReactNode`
 - `onBack?: () => void`
 - `backLabel?: string`
+- `screen?: {
+    tone?: 'flow' | 'live' | 'bare'
+    align?: 'center' | 'left'
+    content?: ReactNode
+  }`
 
 **When to use:**
 - Primary header at the top of a page or detail screen.
+- The compact flow header uses a translucent 80% app surface and 12px backdrop blur on web; native uses opaque backgroundApp. Live and bare tones retain their original surfaces.
 
 **When NOT to use:**
 - Subsection headings within a page (use SectionHeading).
 
 **Accessibility:**
-- Renders a semantic <header> containing an <h1> title on web.
+- Page layout renders an h1 on web. Screen layout uses a compact title or custom content.
+- The screen back control has an accessible label and keyboard focus indicator.
 
 ### PasswordRequirements
 - **Import:** `import { PasswordRequirements } from '@rejoy/design-system'`

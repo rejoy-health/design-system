@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Text, View, XStack, YStack, styled } from 'tamagui'
+import { Text, View, XStack, YStack, isWeb, styled } from 'tamagui'
 import { Icon } from '../Icon'
 
 const BackButton = styled(View, {
@@ -25,6 +25,12 @@ export interface PageHeaderProps {
   /** Router-agnostic back handler; renders a back button when provided. */
   onBack?: () => void
   backLabel?: string
+  /** Opt in to ScreenHeader. The screen layout uses actions as the trailing slot. */
+  screen?: {
+    tone?: 'flow' | 'live' | 'bare'
+    align?: 'center' | 'left'
+    content?: ReactNode
+  }
 }
 
 export function PageHeader({
@@ -34,8 +40,93 @@ export function PageHeader({
   description,
   actions,
   onBack,
-  backLabel = 'Back',
+  backLabel,
+  screen,
 }: PageHeaderProps) {
+  if (screen) {
+    const { tone = 'flow', align = 'center', content } = screen
+    const centered = align === 'center'
+    const label = backLabel ?? 'Go back'
+    return (
+      <XStack
+        render="header"
+        alignItems="center"
+        gap="$2"
+        padding="$4"
+        flexShrink={0}
+        backgroundColor={tone === 'flow' ? (isWeb ? 'screenHeaderSurface' : 'backgroundApp') : tone === 'live' ? 'background' : 'transparent'}
+        {...(isWeb && tone === 'flow' ? { style: { backdropFilter: 'blur(12px)' } } as Record<string, unknown> : {})}
+        borderBottomWidth={tone === 'bare' ? 0 : 1}
+        borderBottomColor="backgroundApp"
+      >
+        <View
+          flexDirection="row"
+          alignItems="center"
+          flexShrink={0}
+          minWidth={centered ? 40 : undefined}
+        >
+          {onBack ? (
+            <View
+              render="button"
+              role="button"
+              aria-label={label}
+              onPress={onBack}
+              {...(isWeb ? { type: 'button' } : { accessibilityLabel: label })}
+              borderWidth={0}
+              backgroundColor="transparent hover:backgroundSubtle press:backgroundHover"
+              borderRadius="$pill"
+              outlineColor="focus-visible:borderColor"
+              outlineStyle="focus-visible:solid"
+              outlineWidth="focus-visible:2px"
+              padding={0}
+              cursor="pointer"
+              width={40}
+              height={40}
+              alignItems="center"
+              justifyContent="center"
+              marginLeft={-8}
+            >
+              <Icon name="chevron-left" size="lg" color="juniper" strokeWidth={1} />
+            </View>
+          ) : null}
+        </View>
+        <View
+          flex={1}
+          minWidth={0}
+          flexDirection="row"
+          alignItems="center"
+          gap="$3"
+          justifyContent={centered ? 'center' : 'flex-start'}
+        >
+          {content ?? (title ? (
+            <Text
+              fontFamily="$body"
+              fontSize={10}
+              fontWeight="700"
+              textTransform="uppercase"
+              letterSpacing={0.5}
+              lineHeight="$xs"
+              color="colorMuted"
+              flexShrink={1}
+              textAlign={centered ? 'center' : 'left'}
+            >
+              {title}
+            </Text>
+          ) : null)}
+        </View>
+        <View
+          flexDirection="row"
+          alignItems="center"
+          justifyContent="flex-end"
+          flexShrink={0}
+          minWidth={centered ? 40 : undefined}
+        >
+          {actions}
+        </View>
+      </XStack>
+    )
+  }
+
   return (
     <YStack render="header" marginBottom="$8">
       {onBack ? (
@@ -47,7 +138,7 @@ export function PageHeader({
             fontWeight="500"
             color="colorMuted hover:coral"
           >
-            {backLabel}
+            {backLabel ?? 'Back'}
           </Text>
         </BackButton>
       ) : null}

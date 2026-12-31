@@ -25,6 +25,7 @@ export const colorTokens = {
   sandstone: '#E8DCCB',
   sandstoneWash: 'rgba(232, 220, 203, 0.40)',
   cloud: '#F6F7F8',
+  cloudHeader: 'rgba(246, 247, 248, 0.80)',
   white: '#FFFFFF',
   whiteSoft: 'rgba(255, 255, 255, 0.80)',
   whiteVoiceControl: 'rgba(255, 255, 255, 0.20)',

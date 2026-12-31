@@ -3,6 +3,7 @@ import { colorTokens } from '../tokens'
 export const lightTheme = {
   background: colorTokens.white,
   backgroundApp: colorTokens.cloud,
+  screenHeaderSurface: colorTokens.cloudHeader,
   backgroundSubtle: colorTokens.mistSageSubtle,
   backgroundHover: colorTokens.mistSageHover,
   backgroundPress: colorTokens.mistSagePress,
@@ -69,6 +70,7 @@ export const darkTheme = {
   ...lightTheme,
   background: '#142024',
   backgroundApp: '#0F1720',
+  screenHeaderSurface: 'rgba(15, 23, 32, 0.80)',
   color: '#F6F7F8',
   colorHeading: '#AECFC1',
   colorMuted: '#B3ACBC',
