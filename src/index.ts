@@ -52,6 +52,7 @@ export {
   Card,
   cardMeta,
   type CardPadding,
+  type CardAppearance,
   type CardProps,
   type CardVariant,
 } from './components/Card'
@@ -175,3 +176,6 @@ export {
 } from './components/Toggle'
 export { BottomSheet, bottomSheetMeta, type BottomSheetProps, type BottomSheetSize } from './components/BottomSheet'
 export { ActionMenu, type ActionMenuProps, type ActionMenuItem, actionMenuMeta } from './components/ActionMenu'
+export { VoiceMessageBubble, type VoiceMessageBubbleProps, voiceMessageBubbleMeta } from './components/VoiceMessageBubble'
+export { AudioWaveform, type AudioWaveformProps, audioWaveformMeta } from './components/AudioWaveform'
+export { Callout, type CalloutProps, type CalloutTone, calloutMeta } from './components/Callout'

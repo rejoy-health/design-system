@@ -7,10 +7,10 @@ export const alertMeta: ComponentMeta = {
   description:
     'Inline status banner and callout surface supporting error, success, calm, and warm semantic tones with automatic icon tinting and optional dismiss action.',
   storyId: 'components-alert--all-tones',
-  magicPatternsRef: 'shared/rejoy-design-system/components/Callout',
+  magicPatternsRef: 'shared/back-office/ui.tsx (NoticeBar)',
   whenToUse: [
     'Form validation errors, API feedback, and action confirmations (error / success).',
-    'Quiet reassurance or privacy asides (calm) and gentle notices (warm).',
+    'Use appearance backoffice for NoticeBar operational notice visual; for patient Callout use the separately sourced Callout component.',
   ],
   whenNotToUse: [
     'Short 1–2 word status tags on cards or rows (use Badge).',

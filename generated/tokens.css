@@ -22,6 +22,7 @@
   --rejoy-cloud: #F6F7F8;
   --rejoy-white: #FFFFFF;
   --rejoy-white-soft: rgba(255, 255, 255, 0.80);
+  --rejoy-white-voice-control: rgba(255, 255, 255, 0.20);
   --rejoy-ink: #0F1720;
   --rejoy-wordmark-ink: #3A3A3A;
   --rejoy-wordmark-coral: #F37061;
@@ -37,6 +38,12 @@
   --rejoy-sheet-scrim: rgba(31, 77, 74, 0.20);
   --rejoy-modal-scrim: rgba(31, 77, 74, 0.30);
   --rejoy-overlay-shadow: rgba(0, 0, 0, 0.15);
+  --rejoy-card-shadow: rgba(0, 0, 0, 0.05);
+  --rejoy-juniper-card-hover: rgba(31, 77, 74, 0.50);
+  --rejoy-cloud-callout: rgba(246, 247, 248, 0.60);
+  --rejoy-sandstone-callout: rgba(232, 220, 203, 0.30);
+  --rejoy-sandstone-callout-border: rgba(232, 220, 203, 0.60);
+  --rejoy-coral-callout-border: rgba(255, 106, 92, 0.30);
   --rejoy-call-surface: #19232E;
   --rejoy-google-red: #EA4335;
   --rejoy-google-blue: #4285F4;
@@ -70,6 +77,7 @@
   --color-cloud: var(--rejoy-cloud);
   --color-white: var(--rejoy-white);
   --color-white-soft: var(--rejoy-white-soft);
+  --color-white-voice-control: var(--rejoy-white-voice-control);
   --color-ink: var(--rejoy-ink);
   --color-wordmark-ink: var(--rejoy-wordmark-ink);
   --color-wordmark-coral: var(--rejoy-wordmark-coral);
@@ -85,6 +93,12 @@
   --color-sheet-scrim: var(--rejoy-sheet-scrim);
   --color-modal-scrim: var(--rejoy-modal-scrim);
   --color-overlay-shadow: var(--rejoy-overlay-shadow);
+  --color-card-shadow: var(--rejoy-card-shadow);
+  --color-juniper-card-hover: var(--rejoy-juniper-card-hover);
+  --color-cloud-callout: var(--rejoy-cloud-callout);
+  --color-sandstone-callout: var(--rejoy-sandstone-callout);
+  --color-sandstone-callout-border: var(--rejoy-sandstone-callout-border);
+  --color-coral-callout-border: var(--rejoy-coral-callout-border);
   --color-call-surface: var(--rejoy-call-surface);
   --color-google-red: var(--rejoy-google-red);
   --color-google-blue: var(--rejoy-google-blue);

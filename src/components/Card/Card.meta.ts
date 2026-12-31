@@ -11,6 +11,7 @@ export const cardMeta: ComponentMeta = {
   whenToUse: [
     'Grouping related content on Cloud app backgrounds (sessions, programs, auth forms, dashboard panels).',
     'Use padding="none" for edge-to-edge tables or lists with internal dividers.',
+    'Choose appearance patient for cloud-border cards, therapist for sage-border soft-shadow cards, or backoffice for clean Panel cards. Verified source: shared/therapist/components/home/GroupSummaryCards.tsx and shared/back-office/ui.tsx; legacy remains compatibility-only.',
     'Use variant="hero" for primary Deep Juniper spotlight banners.',
   ],
   whenNotToUse: [

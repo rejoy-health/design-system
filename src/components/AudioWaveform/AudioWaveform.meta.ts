@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const audioWaveformMeta: ComponentMeta = {name:'AudioWaveform',category:'media',platforms:['web','native'],description:"Decorative synthetic waveform; no real audio capture or analysis.",storyId:'components-audiowaveform--default',magicPatternsRef:'shared/components/AudioWaveform.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

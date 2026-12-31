@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
-import { View, styled, type GetProps } from 'tamagui'
+import { View, styled, type GetProps,isWeb,useTheme } from 'tamagui'
 
 export type CardVariant = 'default' | 'hero'
-export type CardPadding = 'none' | 'sm' | 'md' | 'lg'
+export type CardPadding = 'none' | 'sm' | 'md' | 'lg' | 'compact'
+export type CardAppearance = 'legacy' | 'patient' | 'therapist' | 'backoffice'
 
 const CardFrame = styled(View, {
   name: 'Card',
@@ -36,6 +37,7 @@ const CardFrame = styled(View, {
       lg: {
         padding: '$6',
       },
+      compact:{padding:'$5'},
     },
     interactive: {
       true: {
@@ -60,17 +62,30 @@ export interface CardProps extends Omit<CardFrameProps, 'children' | 'variant' |
   variant?: CardVariant
   padding?: CardPadding
   interactive?: boolean
+  /** Source context: patient card, therapist card, or back-office panel. */
+  appearance?: CardAppearance
 }
 
 export function Card({
   children,
   variant = 'default',
-  padding = 'md',
+  padding,
+  appearance = 'legacy',
   interactive = false,
   ...rest
 }: CardProps) {
+  const theme=useTheme()
+  const patient=appearance==='patient',therapist=appearance==='therapist',backoffice=appearance==='backoffice'
+  const selectedPadding=padding??(therapist||backoffice?'lg':'md')
+  const defaultSurface=variant==='default'
+  const shadow=defaultSurface&&isWeb?(patient?'0 1px 2px '+theme.cardShadow.val:therapist&&!interactive?'0 4px 8px '+theme.cardShadow.val:undefined):undefined
   return (
-    <CardFrame variant={variant} padding={padding} interactive={interactive} {...rest}>
+    <CardFrame variant={variant} padding={selectedPadding} interactive={interactive}
+      {...(defaultSurface&&patient?{borderColor:interactive?'backgroundApp hover:borderColor':'backgroundApp'}:{})}
+      {...(defaultSurface&&therapist&&interactive?{borderColor:'borderColorSubtle hover:workspaceCardHover'}:{})}
+      {...(patient&&selectedPadding==='lg'?{paddingHorizontal:20,paddingVertical:20}:{})}
+      {...(shadow?{style:{boxShadow:shadow}} as Record<string,unknown>:{})}
+      {...rest}>
       {children}
     </CardFrame>
   )

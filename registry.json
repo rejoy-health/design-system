@@ -26,6 +26,7 @@
       "cloud",
       "white",
       "whiteSoft",
+      "whiteVoiceControl",
       "ink",
       "wordmarkInk",
       "wordmarkCoral",
@@ -41,6 +42,12 @@
       "sheetScrim",
       "modalScrim",
       "overlayShadow",
+      "cardShadow",
+      "juniperCardHover",
+      "cloudCallout",
+      "sandstoneCallout",
+      "sandstoneCalloutBorder",
+      "coralCalloutBorder",
       "callSurface",
       "googleRed",
       "googleBlue",
@@ -76,6 +83,7 @@
       "juniperPress",
       "onJuniper",
       "onJuniperSoft",
+      "voiceControlBg",
       "sandstone",
       "feedEmphasis",
       "mistSage",
@@ -95,6 +103,12 @@
       "sheetScrim",
       "modalScrim",
       "overlayShadow",
+      "cardShadow",
+      "workspaceCardHover",
+      "calloutCalm",
+      "calloutWarm",
+      "calloutWarmBorder",
+      "calloutUrgentBorder",
       "callSurface",
       "onDark"
     ],
@@ -379,11 +393,16 @@
           "name": "onDismiss",
           "type": "() => void",
           "optional": true
+        },
+        {
+          "name": "appearance",
+          "type": "'default'|'backoffice'",
+          "optional": true
         }
       ],
       "whenToUse": [
         "Form validation errors, API feedback, and action confirmations (error / success).",
-        "Quiet reassurance or privacy asides (calm) and gentle notices (warm)."
+        "Use appearance backoffice for NoticeBar operational notice visual; for patient Callout use the separately sourced Callout component."
       ],
       "whenNotToUse": [
         "Short 1–2 word status tags on cards or rows (use Badge).",
@@ -393,7 +412,7 @@
         "Uses role=\"alert\" for error tone and role=\"status\" for non-error tones.",
         "Dismiss button exposes role=\"button\" and aria-label=\"Dismiss\"."
       ],
-      "magicPatternsRef": "shared/rejoy-design-system/components/Callout"
+      "magicPatternsRef": "shared/back-office/ui.tsx (NoticeBar)"
     },
     {
       "name": "AppIcon",
@@ -418,6 +437,50 @@
         "Native runtime unverified."
       ],
       "magicPatternsRef": "shared/rejoy-design-system/components/AppIcon"
+    },
+    {
+      "name": "AudioWaveform",
+      "category": "media",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Decorative synthetic waveform; no real audio capture or analysis.",
+      "storyId": "components-audiowaveform--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/AudioWaveform/AudioWaveform.tsx",
+      "props": [
+        {
+          "name": "playing",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "bars",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "color",
+          "type": "SemanticColorToken",
+          "optional": true
+        },
+        {
+          "name": "reduceMotion",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/components/AudioWaveform.tsx"
     },
     {
       "name": "Avatar",
@@ -653,6 +716,50 @@
       ]
     },
     {
+      "name": "Callout",
+      "category": "feedback",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Patient callout surface; distinct from operational Alert. Caller owns risk classification and announcement.",
+      "storyId": "components-callout--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Callout/Callout.tsx",
+      "props": [
+        {
+          "name": "tone",
+          "type": "CalloutTone",
+          "optional": true
+        },
+        {
+          "name": "icon",
+          "type": "IconName|null",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Callout/index.tsx"
+    },
+    {
       "name": "Card",
       "category": "layout",
       "platforms": [
@@ -683,11 +790,17 @@
           "name": "interactive",
           "type": "boolean",
           "optional": true
+        },
+        {
+          "name": "appearance",
+          "type": "CardAppearance",
+          "optional": true
         }
       ],
       "whenToUse": [
         "Grouping related content on Cloud app backgrounds (sessions, programs, auth forms, dashboard panels).",
         "Use padding=\"none\" for edge-to-edge tables or lists with internal dividers.",
+        "Choose appearance patient for cloud-border cards, therapist for sage-border soft-shadow cards, or backoffice for clean Panel cards. Verified source: shared/therapist/components/home/GroupSummaryCards.tsx and shared/back-office/ui.tsx; legacy remains compatibility-only.",
         "Use variant=\"hero\" for primary Deep Juniper spotlight banners."
       ],
       "whenNotToUse": [
@@ -1678,10 +1791,26 @@
           "name": "id",
           "type": "string",
           "optional": true
+        },
+        {
+          "name": "appearance",
+          "type": "'patient' | 'therapist' | 'backoffice'",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "'md'|'lg'",
+          "optional": true
+        },
+        {
+          "name": "spaced",
+          "type": "boolean",
+          "optional": true
         }
       ],
       "whenToUse": [
-        "Opening content groups inside a page or dashboard panel."
+        "Opening content groups inside a page or dashboard panel.",
+        "Use patient appearance for SectionTitle 18/20px, therapist for 22/18px headings (shared/therapist/components/ui/SectionHeading.tsx), backoffice for 20px Panel titles (shared/back-office/ui.tsx)."
       ],
       "whenNotToUse": [
         "Top-of-page h1 titles with breadcrumbs or back navigation (use PageHeader)."
@@ -2143,6 +2272,60 @@
         "Accessible named control; native runtime must be verified."
       ],
       "magicPatternsRef": "shared/therapist/components/onboarding/OnboardingField.tsx"
+    },
+    {
+      "name": "VoiceMessageBubble",
+      "category": "media",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Caller-controlled visual audio message playback affordance; no playback engine, recording or data.",
+      "storyId": "components-voicemessagebubble--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/VoiceMessageBubble/VoiceMessageBubble.tsx",
+      "props": [
+        {
+          "name": "playing",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "onTogglePlay",
+          "type": "()=>void",
+          "optional": true
+        },
+        {
+          "name": "reduceMotion",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "playLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "pauseLabel",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/components/VoiceMessageBubble.tsx"
     },
     {
       "name": "Wordmark",

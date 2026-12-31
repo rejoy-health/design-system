@@ -12,7 +12,8 @@ const meta: Meta<typeof Card> = {
   },
   argTypes: {
     variant: { control: 'select', options: ['default', 'hero'] },
-    padding: { control: 'select', options: ['none', 'sm', 'md', 'lg'] },
+    appearance:{control:'select',options:['legacy','patient','therapist','backoffice']},
+    padding: { control: 'select', options: ['none', 'sm', 'md', 'lg','compact'] },
     interactive: { control: 'boolean' },
   },
 }
@@ -67,3 +68,5 @@ export const AllVariants: Story = {
     </YStack>
   ),
 }
+
+export const Contexts:Story={render:()=> <YStack gap="$3"><Card appearance="patient"><Text>Patient card</Text></Card><Card appearance="therapist"><Text>Therapist card</Text></Card><Card appearance="backoffice"><Text>Back-office panel</Text></Card></YStack>}

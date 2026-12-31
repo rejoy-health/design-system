@@ -96,6 +96,8 @@ export interface AlertProps extends Omit<AlertFrameProps, 'children' | 'tone'> {
   icon?: IconName | null
   /** Optional dismiss handler; renders a trailing close button when provided. */
   onDismiss?: () => void
+  /** Back-office NoticeBar visual treatment; keep status semantics. */
+  appearance?: 'default'|'backoffice'
 }
 
 export function Alert({
@@ -103,14 +105,16 @@ export function Alert({
   tone = 'calm',
   icon,
   onDismiss,
+  appearance="default",
   ...rest
 }: AlertProps) {
-  const resolvedIcon = icon === undefined ? DEFAULT_ICONS[tone] : icon
+  const resolvedIcon = icon === undefined ? (appearance === "backoffice" && tone === "success" ? "check" : appearance === "backoffice" && tone === "error" ? "alert-triangle" : DEFAULT_ICONS[tone]) : icon
 
   return (
     <AlertFrame
       role={tone === 'error' ? 'alert' : 'status'}
       tone={tone}
+      {...(appearance==="backoffice"?{paddingHorizontal:"$4",gap:"$3"}:{})}
       {...rest}
     >
       {resolvedIcon ? (
@@ -119,7 +123,7 @@ export function Alert({
         </View>
       ) : null}
       {typeof children === 'string' || typeof children === 'number' ? (
-        <AlertText tone={tone}>{children}</AlertText>
+        <AlertText tone={tone} {...(appearance==="backoffice"?{color:"color",fontSize:"$md",lineHeight:"$lg"}:{})}>{children}</AlertText>
       ) : (
         <View flex={1} minWidth={0}>
           {children}

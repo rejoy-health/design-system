@@ -29,6 +29,7 @@
 - `juniperPress`: `#13302E`
 - `onJuniper`: `#FFFFFF`
 - `onJuniperSoft`: `rgba(255, 255, 255, 0.80)`
+- `voiceControlBg`: `rgba(255, 255, 255, 0.20)`
 - `sandstone`: `#E8DCCB`
 - `feedEmphasis`: `rgba(232, 220, 203, 0.40)`
 - `mistSage`: `#AECFC1`
@@ -48,6 +49,12 @@
 - `sheetScrim`: `rgba(31, 77, 74, 0.20)`
 - `modalScrim`: `rgba(31, 77, 74, 0.30)`
 - `overlayShadow`: `rgba(0, 0, 0, 0.15)`
+- `cardShadow`: `rgba(0, 0, 0, 0.05)`
+- `workspaceCardHover`: `rgba(31, 77, 74, 0.50)`
+- `calloutCalm`: `rgba(246, 247, 248, 0.60)`
+- `calloutWarm`: `rgba(232, 220, 203, 0.30)`
+- `calloutWarmBorder`: `rgba(232, 220, 203, 0.60)`
+- `calloutUrgentBorder`: `rgba(255, 106, 92, 0.30)`
 - `callSurface`: `#19232E`
 - `onDark`: `#FFFFFF`
 
@@ -118,10 +125,11 @@ Inline status banner and callout surface supporting error, success, calm, and wa
 - `tone?: AlertTone`
 - `icon?: IconName | null`
 - `onDismiss?: () => void`
+- `appearance?: 'default'|'backoffice'`
 
 **When to use:**
 - Form validation errors, API feedback, and action confirmations (error / success).
-- Quiet reassurance or privacy asides (calm) and gentle notices (warm).
+- Use appearance backoffice for NoticeBar operational notice visual; for patient Callout use the separately sourced Callout component.
 
 **When NOT to use:**
 - Short 1–2 word status tags on cards or rows (use Badge).
@@ -151,6 +159,29 @@ Standalone branded mark container composing the approved canonical Wordmark artw
 **Accessibility:**
 - Named image, decorative internal mark; visible label is not double-announced.
 - Native runtime unverified.
+
+### AudioWaveform
+- **Import:** `import { AudioWaveform } from '@rejoy/design-system'`
+- **Category:** media | **Platforms:** web, native
+- **Story ID:** `components-audiowaveform--default`
+- **Source:** `src/components/AudioWaveform/AudioWaveform.tsx`
+
+Decorative synthetic waveform; no real audio capture or analysis.
+
+**Props:**
+- `playing: boolean`
+- `bars?: number`
+- `color?: SemanticColorToken`
+- `reduceMotion?: boolean`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
 
 ### Avatar
 - **Import:** `import { Avatar } from '@rejoy/design-system'`
@@ -263,6 +294,29 @@ Primary interactive action control with Re:Joy brand variants, rounded/pill shap
 - Renders role="button" with keyboard focus-visible ring on web.
 - Sets aria-busy when loading=true and blocks onPress when disabled or loading.
 
+### Callout
+- **Import:** `import { Callout } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-callout--default`
+- **Source:** `src/components/Callout/Callout.tsx`
+
+Patient callout surface; distinct from operational Alert. Caller owns risk classification and announcement.
+
+**Props:**
+- `tone?: CalloutTone`
+- `icon?: IconName|null`
+- `children: ReactNode`
+- `announce?: boolean`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
 ### Card
 - **Import:** `import { Card } from '@rejoy/design-system'`
 - **Category:** layout | **Platforms:** web, native
@@ -276,10 +330,12 @@ Primary Re:Joy content surface with rounded-2xl corners, configurable padding (n
 - `variant?: CardVariant`
 - `padding?: CardPadding`
 - `interactive?: boolean`
+- `appearance?: CardAppearance`
 
 **When to use:**
 - Grouping related content on Cloud app backgrounds (sessions, programs, auth forms, dashboard panels).
 - Use padding="none" for edge-to-edge tables or lists with internal dividers.
+- Choose appearance patient for cloud-border cards, therapist for sage-border soft-shadow cards, or backoffice for clean Panel cards. Verified source: shared/therapist/components/home/GroupSummaryCards.tsx and shared/back-office/ui.tsx; legacy remains compatibility-only.
 - Use variant="hero" for primary Deep Juniper spotlight banners.
 
 **When NOT to use:**
@@ -792,9 +848,13 @@ Literata section heading (h2 or h3) with optional muted description and trailing
 - `action?: ReactNode`
 - `level?: 2 | 3`
 - `id?: string`
+- `appearance?: 'patient' | 'therapist' | 'backoffice'`
+- `size?: 'md'|'lg'`
+- `spaced?: boolean`
 
 **When to use:**
 - Opening content groups inside a page or dashboard panel.
+- Use patient appearance for SectionTitle 18/20px, therapist for 22/18px headings (shared/therapist/components/ui/SectionHeading.tsx), backoffice for 20px Panel titles (shared/back-office/ui.tsx).
 
 **When NOT to use:**
 - Top-of-page h1 titles with breadcrumbs or back navigation (use PageHeader).
@@ -1034,6 +1094,31 @@ Neutral file-selection placeholder with callback; no actual upload.
 - `label?: string`
 - `onUpload?: ()=>void`
 - `disabled?: boolean`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
+### VoiceMessageBubble
+- **Import:** `import { VoiceMessageBubble } from '@rejoy/design-system'`
+- **Category:** media | **Platforms:** web, native
+- **Story ID:** `components-voicemessagebubble--default`
+- **Source:** `src/components/VoiceMessageBubble/VoiceMessageBubble.tsx`
+
+Caller-controlled visual audio message playback affordance; no playback engine, recording or data.
+
+**Props:**
+- `playing: boolean`
+- `duration: string`
+- `onTogglePlay?: ()=>void`
+- `reduceMotion?: boolean`
+- `playLabel?: string`
+- `pauseLabel?: string`
 
 **When to use:**
 - Generic presentational control.

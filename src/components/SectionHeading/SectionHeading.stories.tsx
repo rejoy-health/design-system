@@ -23,3 +23,5 @@ export const Default: Story = {
     />
   ),
 }
+
+export const Contexts:Story={render:()=> <><SectionHeading title="Patient section" appearance="patient" size="md"/><SectionHeading title="Therapist section" appearance="therapist"/><SectionHeading title="Back-office panel" appearance="backoffice"/></>}

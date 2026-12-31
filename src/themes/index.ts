@@ -34,6 +34,7 @@ export const lightTheme = {
   juniperPress: colorTokens.deepJuniperPress,
   onJuniper: colorTokens.white,
   onJuniperSoft: colorTokens.whiteSoft,
+  voiceControlBg: colorTokens.whiteVoiceControl,
 
   sandstone: colorTokens.sandstone,
   feedEmphasis: colorTokens.sandstoneWash,
@@ -54,6 +55,12 @@ export const lightTheme = {
   sheetScrim: colorTokens.sheetScrim,
   modalScrim: colorTokens.modalScrim,
   overlayShadow: colorTokens.overlayShadow,
+  cardShadow: colorTokens.cardShadow,
+  workspaceCardHover: colorTokens.juniperCardHover,
+  calloutCalm: colorTokens.cloudCallout,
+  calloutWarm: colorTokens.sandstoneCallout,
+  calloutWarmBorder: colorTokens.sandstoneCalloutBorder,
+  calloutUrgentBorder: colorTokens.coralCalloutBorder,
   callSurface: colorTokens.callSurface,
   onDark: colorTokens.white,
 } as const

@@ -7,6 +7,9 @@ export interface SectionHeadingProps {
   action?: ReactNode
   level?: 2 | 3
   id?: string
+  appearance?: 'patient' | 'therapist' | 'backoffice'
+  size?: 'md'|'lg'
+  spaced?:boolean
 }
 
 export function SectionHeading({
@@ -15,10 +18,15 @@ export function SectionHeading({
   action,
   level = 2,
   id,
+  appearance='therapist',
+  size,
+  spaced=true,
 }: SectionHeadingProps) {
+  const sourceSize=size??(level===2?'lg':'md')
+  const fontSize=appearance==='patient'?(sourceSize==='lg'?20:18):appearance==='backoffice'?(sourceSize==='lg'?20:18):(level===2?22:18)
   return (
     <XStack
-      marginBottom="$4"
+      marginBottom={spaced?(appearance==="patient"?"$3":"$4"):0}
       flexWrap="wrap"
       alignItems="flex-end"
       justifyContent="space-between"
@@ -27,10 +35,12 @@ export function SectionHeading({
       <YStack flex={1} minWidth={0}>
         <Text
           id={id}
+          margin={0}
           render={level === 2 ? 'h2' : 'h3'}
           fontFamily="heading"
-          fontSize={level === 2 ? '$md' : '$sm'}
-          lineHeight={level === 2 ? '$md' : '$sm'}
+          fontSize={fontSize}
+          fontWeight="400"
+          lineHeight={fontSize>=22?"$md":"$sm"}
           color="colorHeading"
         >
           {title}
