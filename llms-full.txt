@@ -59,7 +59,7 @@
 - `onDark`: `#FFFFFF`
 
 ## Allowed Icon Names
-`alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `calendar-plus`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `copy`, `eye`, `eye-off`, `home`, `info`, `layers`, `loader`, `log-out`, `menu`, `mic`, `mic-off`, `pencil`, `phone-off`, `play`, `plus`, `refresh-cw`, `search`, `settings`, `shield-check`, `square`, `trash`, `user`, `user-plus`, `users`, `video`, `video-off`, `volume-2`, `wrench`, `x`, `x-circle`, `undo`, `arrow-down-up`, `chevron-up`, `circle`, `download`, `circle-dot`, `ellipsis`, `filter`, `external-link`, `maximize`, `minimize`, `save`, `users-round`, `user-round`, `volume-x`, `wifi-off`, `monitor-check`, `pause`, `play-circle`, `screen-share`, `calendar-clock`, `calendar-days`, `calendar-check`, `clock`, `calendar-x`, `map-pin`, `globe`, `bell`, `book-open`, `activity`, `upload`, `clipboard-check`, `database`, `file-text`, `clipboard-list`, `library`, `notebook-pen`, `share-2`, `shield`, `fingerprint`, `lock`, `shield-alert`, `alert-triangle`, `flag`, `help-circle`, `life-buoy`, `sparkles`, `bot`, `wind`, `heart`, `moon`, `badge-check`, `list-plus`, `banknote`, `building`, `list-checks`, `credit-card`, `messages-square`, `message-square`, `message-circle`, `phone`, `paperclip`, `mail`, `megaphone`, `send`
+`alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `calendar-plus`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `copy`, `eye`, `eye-off`, `home`, `info`, `layers`, `loader`, `log-out`, `menu`, `mic`, `mic-off`, `pencil`, `phone-off`, `play`, `plus`, `refresh-cw`, `search`, `settings`, `shield-check`, `square`, `trash`, `user`, `user-plus`, `users`, `video`, `video-off`, `volume-2`, `wrench`, `x`, `x-circle`, `undo`, `arrow-down-up`, `chevron-up`, `circle`, `download`, `circle-dot`, `ellipsis`, `filter`, `external-link`, `maximize`, `minimize`, `save`, `users-round`, `user-round`, `volume-x`, `wifi-off`, `monitor-check`, `pause`, `play-circle`, `screen-share`, `calendar-clock`, `calendar-days`, `calendar-check`, `clock`, `calendar-x`, `map-pin`, `globe`, `bell`, `book-open`, `activity`, `upload`, `clipboard-check`, `database`, `file-text`, `clipboard-list`, `library`, `notebook-pen`, `share-2`, `shield`, `fingerprint`, `lock`, `shield-alert`, `alert-triangle`, `flag`, `help-circle`, `life-buoy`, `sparkles`, `bot`, `wind`, `heart`, `moon`, `badge-check`, `list-plus`, `banknote`, `building`, `list-checks`, `credit-card`, `messages-square`, `message-square`, `message-circle`, `phone`, `paperclip`, `mail`, `megaphone`, `send`, `rejoy-introduction`, `rejoy-therapist`, `rejoy-waiting-room`, `rejoy-calendar-reschedule`, `rejoy-addendum`, `rejoy-signed-note`, `rejoy-private-conversation`, `rejoy-redacted`, `rejoy-consent-withdrawn`, `rejoy-urgent-support`, `rejoy-ai-draft`, `rejoy-joy-assistance`, `rejoy-joy-unavailable`, `rejoy-reflection`, `rejoy-breathing`, `rejoy-energy`, `rejoy-mood`, `rejoy-grounding`, `rejoy-unread-message`, `rejoy-request-conversation`
 
 ## Components
 ### ActionCard
@@ -545,7 +545,7 @@ Branded Google OAuth sign-in button with official multi-color Google G mark, qui
 - **Story ID:** `components-icon--gallery`
 - **Source:** `src/components/Icon/Icon.tsx`
 
-Curated cross-platform Lucide icon wrapper using Tamagui semantic color tokens and standardized sizing.
+Curated cross-platform Lucide icons and Re:Joy light icon geometry using Tamagui semantic color tokens and standardized sizing.
 
 **Props:**
 - `name: IconName`
@@ -557,6 +557,7 @@ Curated cross-platform Lucide icon wrapper using Tamagui semantic color tokens a
 **When to use:**
 - Leading or trailing icons inside buttons, inputs, alerts, and navigation items.
 - Status indicators paired with text labels.
+- Re:Joy-specific icon names use exact approved Magic Patterns vector geometry.
 
 **When NOT to use:**
 - Brand illustrations or custom mascot artwork (use dedicated SVG assets).

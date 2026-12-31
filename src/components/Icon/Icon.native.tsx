@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react'
+import { CUSTOM_ICON_GEOMETRY, isCustomIconName, type CustomIconName } from './CustomIconGeometry'
+import { Svg, Path as SvgPath, Circle as SvgCircle, Rect as SvgRect } from 'react-native-svg'
 import {
   AlertCircle,
   ArrowLeft,
@@ -116,7 +118,7 @@ type NativeIconComponent = ComponentType<{
   'aria-hidden'?: boolean
 }>
 
-const iconRegistry: Record<IconName, NativeIconComponent> = {
+const iconRegistry: Record<Exclude<IconName, CustomIconName>, NativeIconComponent> = {
   'alert-circle': AlertCircle,
   'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,
@@ -232,9 +234,26 @@ export function Icon({
   'aria-hidden': ariaHidden = true,
 }: IconProps) {
   const theme = useTheme()
-  const IconComponent = iconRegistry[name]
   const resolvedColor = theme[color]?.val ?? theme.color?.val ?? 'currentColor'
 
+  if (isCustomIconName(name)) {
+    const px = ICON_SIZE_PX[size]
+    return (
+      <Svg width={px} height={px} viewBox="0 0 24 24" fill="none"
+        stroke={resolvedColor} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"
+        accessible={!ariaHidden} accessibilityElementsHidden={ariaHidden}
+        importantForAccessibility={ariaHidden ? 'no-hide-descendants' : 'auto'}>
+        {CUSTOM_ICON_GEOMETRY[name].map((shape, i) => {
+          switch (shape.kind) {
+            case 'path': return <SvgPath key={i} d={shape.d} />
+            case 'circle': return <SvgCircle key={i} cx={shape.cx} cy={shape.cy} r={shape.r} />
+            case 'rect': return <SvgRect key={i} x={shape.x} y={shape.y} width={shape.width} height={shape.height} rx={shape.rx} />
+          }
+        })}
+      </Svg>
+    )
+  }
+  const IconComponent = iconRegistry[name]
   return (
     <IconComponent
       size={ICON_SIZE_PX[size]}

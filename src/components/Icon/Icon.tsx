@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { CUSTOM_ICON_GEOMETRY, isCustomIconName, type CustomIconName } from './CustomIconGeometry'
 import {
   AlertCircle,
   ArrowLeft,
@@ -116,7 +117,7 @@ type WebIconComponent = ComponentType<{
   'aria-hidden'?: boolean
 }>
 
-const iconRegistry: Record<IconName, WebIconComponent> = {
+const iconRegistry: Record<Exclude<IconName, CustomIconName>, WebIconComponent> = {
   'alert-circle': AlertCircle,
   'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,
@@ -232,9 +233,25 @@ export function Icon({
   'aria-hidden': ariaHidden = true,
 }: IconProps) {
   const theme = useTheme()
-  const IconComponent = iconRegistry[name]
   const resolvedColor = theme[color]?.val ?? 'currentColor'
 
+  if (isCustomIconName(name)) {
+    const px = ICON_SIZE_PX[size]
+    return (
+      <svg width={px} height={px} viewBox="0 0 24 24" fill="none"
+        stroke={resolvedColor} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"
+        aria-hidden={ariaHidden}>
+        {CUSTOM_ICON_GEOMETRY[name].map((shape, i) => {
+          switch (shape.kind) {
+            case 'path': return <path key={i} d={shape.d} />
+            case 'circle': return <circle key={i} cx={shape.cx} cy={shape.cy} r={shape.r} />
+            case 'rect': return <rect key={i} x={shape.x} y={shape.y} width={shape.width} height={shape.height} rx={shape.rx} />
+          }
+        })}
+      </svg>
+    )
+  }
+  const IconComponent = iconRegistry[name]
   return (
     <IconComponent
       size={ICON_SIZE_PX[size]}

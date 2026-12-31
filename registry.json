@@ -255,7 +255,27 @@
     "paperclip",
     "mail",
     "megaphone",
-    "send"
+    "send",
+    "rejoy-introduction",
+    "rejoy-therapist",
+    "rejoy-waiting-room",
+    "rejoy-calendar-reschedule",
+    "rejoy-addendum",
+    "rejoy-signed-note",
+    "rejoy-private-conversation",
+    "rejoy-redacted",
+    "rejoy-consent-withdrawn",
+    "rejoy-urgent-support",
+    "rejoy-ai-draft",
+    "rejoy-joy-assistance",
+    "rejoy-joy-unavailable",
+    "rejoy-reflection",
+    "rejoy-breathing",
+    "rejoy-energy",
+    "rejoy-mood",
+    "rejoy-grounding",
+    "rejoy-unread-message",
+    "rejoy-request-conversation"
   ],
   "components": [
     {
@@ -1189,7 +1209,7 @@
         "web",
         "native"
       ],
-      "description": "Curated cross-platform Lucide icon wrapper using Tamagui semantic color tokens and standardized sizing.",
+      "description": "Curated cross-platform Lucide icons and Re:Joy light icon geometry using Tamagui semantic color tokens and standardized sizing.",
       "storyId": "components-icon--gallery",
       "importPath": "@rejoy/design-system",
       "sourceFile": "src/components/Icon/Icon.tsx",
@@ -1222,7 +1242,8 @@
       ],
       "whenToUse": [
         "Leading or trailing icons inside buttons, inputs, alerts, and navigation items.",
-        "Status indicators paired with text labels."
+        "Status indicators paired with text labels.",
+        "Re:Joy-specific icon names use exact approved Magic Patterns vector geometry."
       ],
       "whenNotToUse": [
         "Brand illustrations or custom mascot artwork (use dedicated SVG assets).",
@@ -1231,7 +1252,8 @@
       "a11y": [
         "Defaults to aria-hidden=true because icons are decorative when paired with text.",
         "When used as an icon-only control, the parent button must provide an aria-label / accessibilityLabel."
-      ]
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Icon"
     },
     {
       "name": "Label",
