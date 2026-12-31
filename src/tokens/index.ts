@@ -23,6 +23,8 @@ export const colorTokens = {
   cloud: '#F6F7F8',
   white: '#FFFFFF',
   ink: '#0F1720',
+  wordmarkInk: '#3A3A3A',
+  wordmarkCoral: '#F37061',
   plumGray: '#73697E',
   plumGrayBorder: 'rgba(115, 105, 126, 0.25)',
   apricot: '#F2B27C',

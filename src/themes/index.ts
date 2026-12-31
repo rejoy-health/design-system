@@ -26,6 +26,9 @@ export const lightTheme = {
   coralBorder: colorTokens.coralBorder,
   onCoral: colorTokens.white,
 
+  wordmarkInk: colorTokens.wordmarkInk,
+  wordmarkCoral: colorTokens.wordmarkCoral,
+
   juniper: colorTokens.deepJuniper,
   juniperHover: colorTokens.deepJuniperHover,
   juniperPress: colorTokens.deepJuniperPress,

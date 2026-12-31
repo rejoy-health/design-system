@@ -18,6 +18,8 @@
   --rejoy-cloud: #F6F7F8;
   --rejoy-white: #FFFFFF;
   --rejoy-ink: #0F1720;
+  --rejoy-wordmark-ink: #3A3A3A;
+  --rejoy-wordmark-coral: #F37061;
   --rejoy-plum-gray: #73697E;
   --rejoy-plum-gray-border: rgba(115, 105, 126, 0.25);
   --rejoy-apricot: #F2B27C;
@@ -55,6 +57,8 @@
   --color-cloud: var(--rejoy-cloud);
   --color-white: var(--rejoy-white);
   --color-ink: var(--rejoy-ink);
+  --color-wordmark-ink: var(--rejoy-wordmark-ink);
+  --color-wordmark-coral: var(--rejoy-wordmark-coral);
   --color-plum-gray: var(--rejoy-plum-gray);
   --color-plum-gray-border: var(--rejoy-plum-gray-border);
   --color-apricot: var(--rejoy-apricot);
