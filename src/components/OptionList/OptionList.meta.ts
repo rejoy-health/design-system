@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const optionListMeta: ComponentMeta = {name:'OptionList',category:'forms',platforms:['web','native'],description:"Generic controlled radio rows and optional clearable pressed-choice pills.",storyId:'components-optionlist--default',magicPatternsRef:'shared/guided-exercises/fields.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

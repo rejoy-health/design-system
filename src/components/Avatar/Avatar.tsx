@@ -32,17 +32,17 @@ const AvatarFrame = styled(View, {
 
 const AvatarInitials = styled(Text, {
   name: 'AvatarInitials',
-  fontFamily: 'heading',
+  fontFamily: 'avatar',
   fontWeight: '500',
   color: 'juniper',
   userSelect: 'none',
 
   variants: {
     size: {
-      sm: { fontSize: '$xs', lineHeight: '$xs' },
-      md: { fontSize: '$sm', lineHeight: '$sm' },
+      sm: { fontSize: '$sm', lineHeight: '$sm' },
+      md: { fontSize: '$md', lineHeight: '$md' },
       lg: { fontSize: '$lg', lineHeight: '$lg' },
-      xl: { fontSize: '$md', lineHeight: '$md' },
+      xl: { fontSize: '$xl', lineHeight: '$xl' },
     },
   } as const,
 

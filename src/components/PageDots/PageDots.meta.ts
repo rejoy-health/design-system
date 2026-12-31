@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const pageDotsMeta: ComponentMeta = {name:'PageDots',category:'navigation',platforms:['web','native'],description:"Read-only accessible position indicator distinct from full step progress.",storyId:'components-pagedots--default',magicPatternsRef:'shared/thought-record/components/thoughtRecord/PageDots.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

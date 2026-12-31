@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const ratingScaleMeta: ComponentMeta = {name:'RatingScale',category:'forms',platforms:['web','native'],description:"Generic 0\u201310 rating with null, endpoint labels, previous value and clear.",storyId:'components-ratingscale--default',magicPatternsRef:'shared/thought-record/components/thoughtRecord/RatingScale.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

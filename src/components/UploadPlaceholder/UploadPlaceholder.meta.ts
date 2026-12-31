@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const uploadPlaceholderMeta: ComponentMeta = {name:'UploadPlaceholder',category:'forms',platforms:['web','native'],description:"Neutral file-selection placeholder with callback; no actual upload.",storyId:'components-uploadplaceholder--default',magicPatternsRef:'shared/therapist/components/onboarding/OnboardingField.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

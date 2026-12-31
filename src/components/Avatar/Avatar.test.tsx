@@ -15,6 +15,15 @@ describe('Avatar', () => {
     expect(avatar.textContent).toBe('MT')
   })
 
+  it('retains all four named size variants and accessible labels', () => {
+    render(<DesignSystemProvider>{(['sm', 'md', 'lg', 'xl'] as const).map(size =>
+      <Avatar key={size} initials="AB" size={size} name={'Avatar ' + size} />)}
+    </DesignSystemProvider>)
+    for (const size of ['sm', 'md', 'lg', 'xl']) {
+      expect(screen.getByRole('img', {name: 'Avatar ' + size}).textContent).toBe('AB')
+    }
+  })
+
   it('hides decorative avatar from screen readers when name is omitted', () => {
     render(
       <DesignSystemProvider>

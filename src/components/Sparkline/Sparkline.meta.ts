@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const sparklineMeta: ComponentMeta = {name:'Sparkline',category:'media',platforms:['web','native'],description:"Generic bounded numeric polyline with named image; no health interpretation.",storyId:'components-sparkline--default',magicPatternsRef:'shared/therapist/components/ui/Sparkline.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

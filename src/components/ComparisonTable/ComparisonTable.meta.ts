@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const comparisonTableMeta: ComponentMeta = {name:'ComparisonTable',category:'layout',platforms:['web','native'],description:"Prior versus proposed responsive comparison; mobile rows stack with labels.",storyId:'components-comparisontable--default',magicPatternsRef:'shared/back-office/ui.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

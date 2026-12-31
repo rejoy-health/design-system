@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const reactionBarMeta: ComponentMeta = {name:'ReactionBar',category:'actions',platforms:['web','native'],description:"Generic controlled reaction buttons; caller supplies labels, counts and selection.",storyId:'components-reactionbar--default',magicPatternsRef:'shared/perinatal-mvp/components/EncouragementReactions.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

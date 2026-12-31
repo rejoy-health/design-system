@@ -131,3 +131,28 @@ export {
   wordmarkMeta,
   type WordmarkProps,
 } from './components/Wordmark'
+export { StepProgress, stepProgressMeta, type StepProgressProps } from './components/StepProgress'
+export { Eyebrow, eyebrowMeta, type EyebrowProps } from './components/Eyebrow'
+export { FeedList, FeedItem, FeedItemLabel, FeedGroup, FEED_ROW_EASE, FEED_ROW_DURATION_MS, getFeedRowMotion, type FeedListProps, type FeedItemProps, type FeedItemLabelProps, type FeedGroupProps, feedListMeta } from './components/FeedList'
+export { MobileNav, type MobileNavItem, type MobileNavProps, mobileNavMeta } from './components/MobileNav'
+
+export { OptionList, PillChoice, type ChoiceOption, type OptionListProps, type PillChoiceProps, optionListMeta } from './components/OptionList'
+
+export { RatingScale, type RatingScaleProps, type RatingValue, ratingScaleMeta } from './components/RatingScale'
+export { Toast, type ToastProps, toastMeta } from './components/Toast'
+
+export { UploadPlaceholder, type UploadPlaceholderProps, uploadPlaceholderMeta } from './components/UploadPlaceholder'
+
+export { Sparkline, type SparklineProps, sparklineMeta } from './components/Sparkline'
+
+
+export { SegmentRibbon, SegmentLegend, type SegmentRibbonProps, type SegmentLegendProps, type SegmentLegendItem, segmentRibbonMeta } from './components/SegmentRibbon'
+
+export { ReactionBar, type ReactionBarProps, type ReactionItem, reactionBarMeta } from './components/ReactionBar'
+export { PageDots, type PageDotsProps, pageDotsMeta } from './components/PageDots'
+
+export { DefinitionList, type DefinitionListProps, type FactItem, definitionListMeta } from './components/DefinitionList'
+
+export { StatusTimeline, type StatusTimelineProps, type TimelineStep, type TimelineState, statusTimelineMeta } from './components/StatusTimeline'
+
+export { ComparisonTable, type ComparisonTableProps, type ComparisonRow, comparisonTableMeta } from './components/ComparisonTable'

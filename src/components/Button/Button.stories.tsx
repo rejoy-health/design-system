@@ -74,3 +74,15 @@ export const AllVariants: Story = {
     </div>
   ),
 }
+
+export const PatientIntentMapping: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 360 }}>
+      <Button variant="ghost" shape="pill" fullWidth>Ghost intent</Button>
+      <Button variant="quiet" shape="pill" fullWidth>Outline intent</Button>
+      <Button variant="primary" shape="pill" fullWidth>Primary intent</Button>
+      <Button variant="tertiary" shape="pill" fullWidth>Quiet intent</Button>
+      <Button variant="juniper" shape="pill" fullWidth>Secondary intent</Button>
+    </div>
+  ),
+}

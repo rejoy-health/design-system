@@ -28,10 +28,17 @@
 - `juniperHover`: `#183D3A`
 - `juniperPress`: `#13302E`
 - `onJuniper`: `#FFFFFF`
+- `onJuniperSoft`: `rgba(255, 255, 255, 0.80)`
 - `sandstone`: `#E8DCCB`
+- `feedEmphasis`: `rgba(232, 220, 203, 0.40)`
 - `mistSage`: `#AECFC1`
 - `sageBadgeBg`: `rgba(174, 207, 193, 0.35)`
+- `toastIconBg`: `rgba(174, 207, 193, 0.40)`
+- `ribbonPending`: `rgba(174, 207, 193, 0.70)`
+- `reactionBg`: `rgba(174, 207, 193, 0.30)`
+- `reactionBorder`: `rgba(31, 77, 74, 0.40)`
 - `mutedBadgeBorder`: `rgba(115, 105, 126, 0.25)`
+- `pageDotsInactive`: `rgba(115, 105, 126, 0.30)`
 - `apricot`: `#F2B27C`
 - `apricotSoft`: `rgba(242, 178, 124, 0.20)`
 - `apricotBorder`: `rgba(242, 178, 124, 0.60)`
@@ -41,7 +48,7 @@
 - `onDark`: `#FFFFFF`
 
 ## Allowed Icon Names
-`alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `calendar-plus`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `copy`, `eye`, `eye-off`, `home`, `info`, `layers`, `loader`, `log-out`, `menu`, `mic`, `mic-off`, `pencil`, `phone-off`, `play`, `plus`, `refresh-cw`, `search`, `settings`, `shield-check`, `square`, `trash`, `user`, `user-plus`, `users`, `video`, `video-off`, `volume-2`, `wrench`, `x`, `x-circle`
+`alert-circle`, `arrow-left`, `arrow-right`, `calendar`, `calendar-plus`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `copy`, `eye`, `eye-off`, `home`, `info`, `layers`, `loader`, `log-out`, `menu`, `mic`, `mic-off`, `pencil`, `phone-off`, `play`, `plus`, `refresh-cw`, `search`, `settings`, `shield-check`, `square`, `trash`, `user`, `user-plus`, `users`, `video`, `video-off`, `volume-2`, `wrench`, `x`, `x-circle`, `undo`, `arrow-down-up`, `chevron-up`, `circle`, `download`, `circle-dot`, `ellipsis`, `filter`, `external-link`, `maximize`, `minimize`, `save`, `users-round`, `user-round`, `volume-x`, `wifi-off`, `monitor-check`, `pause`, `play-circle`, `screen-share`, `calendar-clock`, `calendar-days`, `calendar-check`, `clock`, `calendar-x`, `map-pin`, `globe`, `bell`, `book-open`, `activity`, `upload`, `clipboard-check`, `database`, `file-text`, `clipboard-list`, `library`, `notebook-pen`, `share-2`, `shield`, `fingerprint`, `lock`, `shield-alert`, `alert-triangle`, `flag`, `help-circle`, `life-buoy`, `sparkles`, `bot`, `wind`, `heart`, `moon`, `badge-check`, `list-plus`, `banknote`, `building`, `list-checks`, `credit-card`, `messages-square`, `message-square`, `message-circle`, `phone`, `paperclip`, `mail`, `megaphone`, `send`
 
 ## Components
 ### ActionCard
@@ -167,6 +174,7 @@ Primary interactive action control with Re:Joy brand variants, rounded/pill shap
 **When to use:**
 - Triggering primary or secondary user actions (submit, confirm, cancel, navigate).
 - Use shape="pill" for patient-app primary CTAs and shape="rounded" (default) for backoffice actions.
+- Magic Patterns patient intent mapping: primary to primary, secondary to juniper, outline to quiet, ghost to ghost, quiet to tertiary. Set pill and fullWidth explicitly; outline border intent is a review decision; secondary remains a stronger Juniper outline.
 
 **When NOT to use:**
 - Inline text links inside paragraphs (use a Link/Text component instead).
@@ -201,6 +209,50 @@ Primary Re:Joy content surface with rounded-2xl corners, configurable padding (n
 
 **Accessibility:**
 - When interactive is enabled with an onPress handler, provide role="button" and an accessible label.
+
+### ComparisonTable
+- **Import:** `import { ComparisonTable } from '@rejoy/design-system'`
+- **Category:** layout | **Platforms:** web, native
+- **Story ID:** `components-comparisontable--default`
+- **Source:** `src/components/ComparisonTable/ComparisonTable.tsx`
+
+Prior versus proposed responsive comparison; mobile rows stack with labels.
+
+**Props:**
+- `rows: readonly ComparisonRow[]`
+- `priorLabel?: string`
+- `nextLabel?: string`
+- `detailLabel?: string`
+- `label?: string`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
+### DefinitionList
+- **Import:** `import { DefinitionList } from '@rejoy/design-system'`
+- **Category:** layout | **Platforms:** web, native
+- **Story ID:** `components-definitionlist--default`
+- **Source:** `src/components/DefinitionList/DefinitionList.tsx`
+
+Responsive facts, semantic web definition list; native stacked.
+
+**Props:**
+- `items: readonly FactItem[]`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
 
 ### Divider
 - **Import:** `import { Divider } from '@rejoy/design-system'`
@@ -249,6 +301,53 @@ Centered empty, error, or lobby state block with optional custom illustration or
 
 **Accessibility:**
 - Uses semantic heading and body contrast tokens; action buttons inherit full Button accessibility.
+
+### Eyebrow
+- **Import:** `import { Eyebrow } from '@rejoy/design-system'`
+- **Category:** typography | **Platforms:** web, native
+- **Story ID:** `components-eyebrow--all-tones`
+- **Source:** `src/components/Eyebrow/Eyebrow.tsx`
+
+Fixed-size uppercase eyebrow with four semantic brand tones.
+
+**Props:**
+- `tone?: EyebrowTone`
+- `as?: 'p' | 'span' | 'h2' | 'h3' | 'label' | 'legend'`
+- `htmlFor?: string`
+- `children: ReactNode`
+
+**When to use:**
+- Compact section labels and small screen heading labels.
+
+**When NOT to use:**
+- Long body text or a primary display heading.
+
+**Accessibility:**
+- Use a contrast-appropriate tone; web headings and labels have explicit semantics. Native runtime remains unverified.
+
+### FeedList
+- **Import:** `import { FeedList } from '@rejoy/design-system'`
+- **Category:** layout | **Platforms:** web, native
+- **Story ID:** `components-feedlist--default`
+- **Source:** `src/components/FeedList/FeedList.tsx`
+
+Generic striped, inset and emphasised list rows with category labels and date/group dividers.
+
+**Props:**
+- `children: ReactNode`
+- `as?: 'ul' | 'ol'`
+- `inset?: boolean`
+
+**When to use:**
+- Generic chronological or grouped short lists with visual row emphasis.
+
+**When NOT to use:**
+- Navigation, tables, virtualized long lists or clinical logic.
+
+**Accessibility:**
+- List/listitem semantics; native runtime must be verified.
+- Decorative category dots and dividers hidden; category labels remain visible.
+- Motion descriptor defaults to reduced motion; consuming animation adapter supplies system preference.
 
 ### GoogleButton
 - **Import:** `import { GoogleButton } from '@rejoy/design-system'`
@@ -346,6 +445,29 @@ Full-surface Re:Joy loading and splash state with optional custom illustration s
 **Accessibility:**
 - Uses role="status" and aria-live="polite" so screen readers announce loading progress.
 
+### MobileNav
+- **Import:** `import { MobileNav } from '@rejoy/design-system'`
+- **Category:** navigation | **Platforms:** web, native
+- **Story ID:** `components-mobilenav--default`
+- **Source:** `src/components/MobileNav/MobileNav.tsx`
+
+Router-agnostic primary bottom navigation with current page semantics.
+
+**Props:**
+- `items: readonly MobileNavItem[]`
+- `active?: string`
+- `onNavigate: (id: string) => void`
+- `ariaLabel?: string`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
 ### Modal
 - **Import:** `import { Modal } from '@rejoy/design-system'`
 - **Category:** feedback | **Platforms:** web, native
@@ -372,6 +494,52 @@ Accessible modal dialog on desktop web that automatically adapts to a swipe-to-d
 **Accessibility:**
 - Renders an accessible dialog with labelled title, optional description, Escape-to-close, and labelled Close button.
 - Adapts to a touch-friendly bottom sheet with drag handle on mobile devices.
+
+### OptionList
+- **Import:** `import { OptionList } from '@rejoy/design-system'`
+- **Category:** forms | **Platforms:** web, native
+- **Story ID:** `components-optionlist--default`
+- **Source:** `src/components/OptionList/OptionList.tsx`
+
+Generic controlled radio rows and optional clearable pressed-choice pills.
+
+**Props:**
+- `options: readonly ChoiceOption[]`
+- `value: string`
+- `onChange: (value:string)=>void`
+- `label: string`
+- `disabled?: boolean`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
+### PageDots
+- **Import:** `import { PageDots } from '@rejoy/design-system'`
+- **Category:** navigation | **Platforms:** web, native
+- **Story ID:** `components-pagedots--default`
+- **Source:** `src/components/PageDots/PageDots.tsx`
+
+Read-only accessible position indicator distinct from full step progress.
+
+**Props:**
+- `count: number`
+- `index: number`
+- `label?: string`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
 
 ### PageHeader
 - **Import:** `import { PageHeader } from '@rejoy/design-system'`
@@ -419,6 +587,58 @@ Live password validation checklist displaying pending and satisfied rules with s
 **Accessibility:**
 - Communicates pass state with both iconography and weight/color shift.
 
+### RatingScale
+- **Import:** `import { RatingScale } from '@rejoy/design-system'`
+- **Category:** forms | **Platforms:** web, native
+- **Story ID:** `components-ratingscale--default`
+- **Source:** `src/components/RatingScale/RatingScale.tsx`
+
+Generic 0–10 rating with null, endpoint labels, previous value and clear.
+
+**Props:**
+- `name: string`
+- `legend: string`
+- `legendHidden?: boolean`
+- `value: RatingValue`
+- `onChange: (value:RatingValue)=>void`
+- `lowLabel?: string`
+- `highLabel?: string`
+- `previous?: RatingValue`
+- `previousLabel?: string`
+- `disabled?: boolean`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
+### ReactionBar
+- **Import:** `import { ReactionBar } from '@rejoy/design-system'`
+- **Category:** actions | **Platforms:** web, native
+- **Story ID:** `components-reactionbar--default`
+- **Source:** `src/components/ReactionBar/ReactionBar.tsx`
+
+Generic controlled reaction buttons; caller supplies labels, counts and selection.
+
+**Props:**
+- `items: readonly ReactionItem[]`
+- `onToggle: (id:string)=>void`
+- `disabled?: boolean`
+- `ariaLabel?: string`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
 ### SectionHeading
 - **Import:** `import { SectionHeading } from '@rejoy/design-system'`
 - **Category:** typography | **Platforms:** web, native
@@ -442,6 +662,27 @@ Literata section heading (h2 or h3) with optional muted description and trailing
 
 **Accessibility:**
 - Renders semantic h2 or h3 elements on web via the level prop.
+
+### SegmentRibbon
+- **Import:** `import { SegmentRibbon } from '@rejoy/design-system'`
+- **Category:** media | **Platforms:** web, native
+- **Story ID:** `components-segmentribbon--default`
+- **Source:** `src/components/SegmentRibbon/SegmentRibbon.tsx`
+
+Generic color-token segments and legend; no health or zone classification.
+
+**Props:**
+- `parts: readonly (SemanticColorToken|null)[]`
+- `ariaLabel?: string`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
 
 ### Select
 - **Import:** `import { Select } from '@rejoy/design-system'`
@@ -473,6 +714,68 @@ Typed cross-platform select dropdown with label, hint, and error state that adap
 **Accessibility:**
 - Associates the Label with the trigger via React.useId().
 - Keyboard-navigable dropdown on web and accessible sheet picker on touch devices.
+
+### Sparkline
+- **Import:** `import { Sparkline } from '@rejoy/design-system'`
+- **Category:** media | **Platforms:** web, native
+- **Story ID:** `components-sparkline--default`
+- **Source:** `src/components/Sparkline/Sparkline.tsx`
+
+Generic bounded numeric polyline with named image; no health interpretation.
+
+**Props:**
+- Inherits Tamagui styled primitive props (see source).
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
+### StatusTimeline
+- **Import:** `import { StatusTimeline } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-statustimeline--default`
+- **Source:** `src/components/StatusTimeline/StatusTimeline.tsx`
+
+Vertical read-only step states, distinct from horizontal progress.
+
+**Props:**
+- `steps: readonly TimelineStep[]`
+- `label?: string`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
+### StepProgress
+- **Import:** `import { StepProgress } from '@rejoy/design-system'`
+- **Category:** navigation | **Platforms:** web, native
+- **Story ID:** `components-stepprogress--all-states`
+- **Source:** `src/components/StepProgress/StepProgress.tsx`
+
+Cumulative coral and sandstone segmented step indicator.
+
+**Props:**
+- `current: number`
+- `total: number`
+
+**When to use:**
+- Multi-step intake or setup flows.
+
+**When NOT to use:**
+- Task progress with an unknown total.
+
+**Accessibility:**
+- A single group label announces current and total; individual segments are decorative.
 
 ### Tabs
 - **Import:** `import { Tabs } from '@rejoy/design-system'`
@@ -530,6 +833,51 @@ Unified cross-platform text input and multiline textarea with label, optional in
 - Automatically associates the Label with the input via React.useId() when id is not passed.
 - Marks invalid fields with aria-invalid and announces error text with role="alert".
 - Password toggle exposes an accessible Show/Hide password button.
+
+### Toast
+- **Import:** `import { Toast } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-toast--default`
+- **Source:** `src/components/Toast/Toast.tsx`
+
+Generic controlled toast presenter; caller owns placement and message.
+
+**Props:**
+- `message: string|null`
+- `onDismiss: ()=>void`
+- `durationMs?: number|null`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
+
+### UploadPlaceholder
+- **Import:** `import { UploadPlaceholder } from '@rejoy/design-system'`
+- **Category:** forms | **Platforms:** web, native
+- **Story ID:** `components-uploadplaceholder--default`
+- **Source:** `src/components/UploadPlaceholder/UploadPlaceholder.tsx`
+
+Neutral file-selection placeholder with callback; no actual upload.
+
+**Props:**
+- `filename?: string`
+- `label?: string`
+- `onUpload?: ()=>void`
+- `disabled?: boolean`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
 
 ### Wordmark
 - **Import:** `import { Wordmark } from '@rejoy/design-system'`

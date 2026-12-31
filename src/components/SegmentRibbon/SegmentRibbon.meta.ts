@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const segmentRibbonMeta: ComponentMeta = {name:'SegmentRibbon',category:'media',platforms:['web','native'],description:"Generic color-token segments and legend; no health or zone classification.",storyId:'components-segmentribbon--default',magicPatternsRef:'shared/components/ZoneRibbon.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

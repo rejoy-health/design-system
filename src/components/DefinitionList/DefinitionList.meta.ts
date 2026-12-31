@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const definitionListMeta: ComponentMeta = {name:'DefinitionList',category:'layout',platforms:['web','native'],description:"Responsive facts, semantic web definition list; native stacked.",storyId:'components-definitionlist--default',magicPatternsRef:'shared/back-office/ui.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

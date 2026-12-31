@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const toastMeta: ComponentMeta = {name:'Toast',category:'feedback',platforms:['web','native'],description:"Generic controlled toast presenter; caller owns placement and message.",storyId:'components-toast--default',magicPatternsRef:'shared/therapist-mvp/components/shell/Toast.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

@@ -18,14 +18,20 @@
       "mistSageBadge",
       "mistSagePress",
       "mistSageBorder",
+      "mistSageRibbon",
+      "mistSageReaction",
+      "juniperReaction",
       "sandstone",
+      "sandstoneWash",
       "cloud",
       "white",
+      "whiteSoft",
       "ink",
       "wordmarkInk",
       "wordmarkCoral",
       "plumGray",
       "plumGrayBorder",
+      "plumGrayDots",
       "apricot",
       "apricotSoft",
       "apricotBorder",
@@ -66,10 +72,17 @@
       "juniperHover",
       "juniperPress",
       "onJuniper",
+      "onJuniperSoft",
       "sandstone",
+      "feedEmphasis",
       "mistSage",
       "sageBadgeBg",
+      "toastIconBg",
+      "ribbonPending",
+      "reactionBg",
+      "reactionBorder",
       "mutedBadgeBorder",
+      "pageDotsInactive",
       "apricot",
       "apricotSoft",
       "apricotBorder",
@@ -156,7 +169,72 @@
     "volume-2",
     "wrench",
     "x",
-    "x-circle"
+    "x-circle",
+    "undo",
+    "arrow-down-up",
+    "chevron-up",
+    "circle",
+    "download",
+    "circle-dot",
+    "ellipsis",
+    "filter",
+    "external-link",
+    "maximize",
+    "minimize",
+    "save",
+    "users-round",
+    "user-round",
+    "volume-x",
+    "wifi-off",
+    "monitor-check",
+    "pause",
+    "play-circle",
+    "screen-share",
+    "calendar-clock",
+    "calendar-days",
+    "calendar-check",
+    "clock",
+    "calendar-x",
+    "map-pin",
+    "globe",
+    "bell",
+    "book-open",
+    "activity",
+    "upload",
+    "clipboard-check",
+    "database",
+    "file-text",
+    "clipboard-list",
+    "library",
+    "notebook-pen",
+    "share-2",
+    "shield",
+    "fingerprint",
+    "lock",
+    "shield-alert",
+    "alert-triangle",
+    "flag",
+    "help-circle",
+    "life-buoy",
+    "sparkles",
+    "bot",
+    "wind",
+    "heart",
+    "moon",
+    "badge-check",
+    "list-plus",
+    "banknote",
+    "building",
+    "list-checks",
+    "credit-card",
+    "messages-square",
+    "message-square",
+    "message-circle",
+    "phone",
+    "paperclip",
+    "mail",
+    "megaphone",
+    "send"
   ],
   "components": [
     {
@@ -411,7 +489,8 @@
       ],
       "whenToUse": [
         "Triggering primary or secondary user actions (submit, confirm, cancel, navigate).",
-        "Use shape=\"pill\" for patient-app primary CTAs and shape=\"rounded\" (default) for backoffice actions."
+        "Use shape=\"pill\" for patient-app primary CTAs and shape=\"rounded\" (default) for backoffice actions.",
+        "Magic Patterns patient intent mapping: primary to primary, secondary to juniper, outline to quiet, ghost to ghost, quiet to tertiary. Set pill and fullWidth explicitly; outline border intent is a review decision; secondary remains a stronger Juniper outline."
       ],
       "whenNotToUse": [
         "Inline text links inside paragraphs (use a Link/Text component instead).",
@@ -468,6 +547,84 @@
         "When interactive is enabled with an onPress handler, provide role=\"button\" and an accessible label."
       ],
       "magicPatternsRef": "shared/rejoy-design-system/components/Card"
+    },
+    {
+      "name": "ComparisonTable",
+      "category": "layout",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Prior versus proposed responsive comparison; mobile rows stack with labels.",
+      "storyId": "components-comparisontable--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/ComparisonTable/ComparisonTable.tsx",
+      "props": [
+        {
+          "name": "rows",
+          "type": "readonly ComparisonRow[]",
+          "optional": false
+        },
+        {
+          "name": "priorLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "detailLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/back-office/ui.tsx"
+    },
+    {
+      "name": "DefinitionList",
+      "category": "layout",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Responsive facts, semantic web definition list; native stacked.",
+      "storyId": "components-definitionlist--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/DefinitionList/DefinitionList.tsx",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly FactItem[]",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/back-office/ui.tsx"
     },
     {
       "name": "Divider",
@@ -556,6 +713,90 @@
       "a11y": [
         "Uses semantic heading and body contrast tokens; action buttons inherit full Button accessibility."
       ]
+    },
+    {
+      "name": "Eyebrow",
+      "category": "typography",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Fixed-size uppercase eyebrow with four semantic brand tones.",
+      "storyId": "components-eyebrow--all-tones",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Eyebrow/Eyebrow.tsx",
+      "props": [
+        {
+          "name": "tone",
+          "type": "EyebrowTone",
+          "optional": true
+        },
+        {
+          "name": "as",
+          "type": "'p' | 'span' | 'h2' | 'h3' | 'label' | 'legend'",
+          "optional": true
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "Compact section labels and small screen heading labels."
+      ],
+      "whenNotToUse": [
+        "Long body text or a primary display heading."
+      ],
+      "a11y": [
+        "Use a contrast-appropriate tone; web headings and labels have explicit semantics. Native runtime remains unverified."
+      ]
+    },
+    {
+      "name": "FeedList",
+      "category": "layout",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Generic striped, inset and emphasised list rows with category labels and date/group dividers.",
+      "storyId": "components-feedlist--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/FeedList/FeedList.tsx",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "as",
+          "type": "'ul' | 'ol'",
+          "optional": true
+        },
+        {
+          "name": "inset",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic chronological or grouped short lists with visual row emphasis."
+      ],
+      "whenNotToUse": [
+        "Navigation, tables, virtualized long lists or clinical logic."
+      ],
+      "a11y": [
+        "List/listitem semantics; native runtime must be verified.",
+        "Decorative category dots and dividers hidden; category labels remain visible.",
+        "Motion descriptor defaults to reduced motion; consuming animation adapter supplies system preference."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/FeedList"
     },
     {
       "name": "GoogleButton",
@@ -724,6 +965,50 @@
       ]
     },
     {
+      "name": "MobileNav",
+      "category": "navigation",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Router-agnostic primary bottom navigation with current page semantics.",
+      "storyId": "components-mobilenav--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/MobileNav/MobileNav.tsx",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly MobileNavItem[]",
+          "optional": false
+        },
+        {
+          "name": "active",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onNavigate",
+          "type": "(id: string) => void",
+          "optional": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/components/AppTabBar.tsx"
+    },
+    {
       "name": "Modal",
       "category": "feedback",
       "platforms": [
@@ -778,6 +1063,94 @@
         "Adapts to a touch-friendly bottom sheet with drag handle on mobile devices."
       ],
       "magicPatternsRef": "shared/rejoy-design-system/components/Modal"
+    },
+    {
+      "name": "OptionList",
+      "category": "forms",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Generic controlled radio rows and optional clearable pressed-choice pills.",
+      "storyId": "components-optionlist--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/OptionList/OptionList.tsx",
+      "props": [
+        {
+          "name": "options",
+          "type": "readonly ChoiceOption[]",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value:string)=>void",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/guided-exercises/fields.tsx"
+    },
+    {
+      "name": "PageDots",
+      "category": "navigation",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Read-only accessible position indicator distinct from full step progress.",
+      "storyId": "components-pagedots--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/PageDots/PageDots.tsx",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/thought-record/components/thoughtRecord/PageDots.tsx"
     },
     {
       "name": "PageHeader",
@@ -867,6 +1240,124 @@
       ]
     },
     {
+      "name": "RatingScale",
+      "category": "forms",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Generic 0–10 rating with null, endpoint labels, previous value and clear.",
+      "storyId": "components-ratingscale--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/RatingScale/RatingScale.tsx",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "legend",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "legendHidden",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "RatingValue",
+          "optional": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value:RatingValue)=>void",
+          "optional": false
+        },
+        {
+          "name": "lowLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "highLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "previous",
+          "type": "RatingValue",
+          "optional": true
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/thought-record/components/thoughtRecord/RatingScale.tsx"
+    },
+    {
+      "name": "ReactionBar",
+      "category": "actions",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Generic controlled reaction buttons; caller supplies labels, counts and selection.",
+      "storyId": "components-reactionbar--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/ReactionBar/ReactionBar.tsx",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly ReactionItem[]",
+          "optional": false
+        },
+        {
+          "name": "onToggle",
+          "type": "(id:string)=>void",
+          "optional": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/perinatal-mvp/components/EncouragementReactions.tsx"
+    },
+    {
       "name": "SectionHeading",
       "category": "typography",
       "platforms": [
@@ -914,6 +1405,40 @@
         "Renders semantic h2 or h3 elements on web via the level prop."
       ],
       "magicPatternsRef": "shared/rejoy-design-system/components/SectionTitle"
+    },
+    {
+      "name": "SegmentRibbon",
+      "category": "media",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Generic color-token segments and legend; no health or zone classification.",
+      "storyId": "components-segmentribbon--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/SegmentRibbon/SegmentRibbon.tsx",
+      "props": [
+        {
+          "name": "parts",
+          "type": "readonly (SemanticColorToken|null)[]",
+          "optional": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/components/ZoneRibbon.tsx"
     },
     {
       "name": "Select",
@@ -990,6 +1515,96 @@
         "Keyboard-navigable dropdown on web and accessible sheet picker on touch devices."
       ],
       "magicPatternsRef": "shared/rejoy-design-system/components/TextField"
+    },
+    {
+      "name": "Sparkline",
+      "category": "media",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Generic bounded numeric polyline with named image; no health interpretation.",
+      "storyId": "components-sparkline--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Sparkline/Sparkline.tsx",
+      "props": [],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/therapist/components/ui/Sparkline.tsx"
+    },
+    {
+      "name": "StatusTimeline",
+      "category": "feedback",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Vertical read-only step states, distinct from horizontal progress.",
+      "storyId": "components-statustimeline--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/StatusTimeline/StatusTimeline.tsx",
+      "props": [
+        {
+          "name": "steps",
+          "type": "readonly TimelineStep[]",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/back-office/ui.tsx"
+    },
+    {
+      "name": "StepProgress",
+      "category": "navigation",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Cumulative coral and sandstone segmented step indicator.",
+      "storyId": "components-stepprogress--all-states",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/StepProgress/StepProgress.tsx",
+      "props": [
+        {
+          "name": "current",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "Multi-step intake or setup flows."
+      ],
+      "whenNotToUse": [
+        "Task progress with an unknown total."
+      ],
+      "a11y": [
+        "A single group label announces current and total; individual segments are decorative."
+      ]
     },
     {
       "name": "Tabs",
@@ -1109,6 +1724,89 @@
         "Password toggle exposes an accessible Show/Hide password button."
       ],
       "magicPatternsRef": "shared/rejoy-design-system/components/TextField"
+    },
+    {
+      "name": "Toast",
+      "category": "feedback",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Generic controlled toast presenter; caller owns placement and message.",
+      "storyId": "components-toast--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Toast/Toast.tsx",
+      "props": [
+        {
+          "name": "message",
+          "type": "string|null",
+          "optional": false
+        },
+        {
+          "name": "onDismiss",
+          "type": "()=>void",
+          "optional": false
+        },
+        {
+          "name": "durationMs",
+          "type": "number|null",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/therapist-mvp/components/shell/Toast.tsx"
+    },
+    {
+      "name": "UploadPlaceholder",
+      "category": "forms",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Neutral file-selection placeholder with callback; no actual upload.",
+      "storyId": "components-uploadplaceholder--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/UploadPlaceholder/UploadPlaceholder.tsx",
+      "props": [
+        {
+          "name": "filename",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onUpload",
+          "type": "()=>void",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/therapist/components/onboarding/OnboardingField.tsx"
     },
     {
       "name": "Wordmark",

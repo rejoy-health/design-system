@@ -69,6 +69,19 @@ const headingFont = createFont({
   },
 })
 
+// Scoped Avatar initials scale; does not change existing heading or body defaults.
+const avatarFont = createFont({
+  family: fontTokens.heading,
+  size: { sm: 12, md: 14, lg: 18, xl: 24 },
+  lineHeight: { sm: 16, md: 20, lg: 28, xl: 32 },
+  weight: { regular: '400', medium: '500' },
+  letterSpacing: { sm: 0, md: 0, lg: 0, xl: 0 },
+  face: {
+    400: { normal: fontFaceTokens.heading },
+    500: { normal: fontFaceTokens.headingMedium },
+  },
+})
+
 const tamaguiTokens = createTokens({
   color: rawTokens.color,
   space: rawTokens.space,
@@ -99,6 +112,7 @@ export const tamaguiConfig = createTamagui({
   fonts: {
     body: bodyFont,
     heading: headingFont,
+    avatar: avatarFont,
   },
   defaultFont: 'body',
   settings: {

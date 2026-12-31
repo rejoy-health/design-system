@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const mobileNavMeta: ComponentMeta = {name:'MobileNav',category:'navigation',platforms:['web','native'],description:"Router-agnostic primary bottom navigation with current page semantics.",storyId:'components-mobilenav--default',magicPatternsRef:'shared/components/AppTabBar.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

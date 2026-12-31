@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const statusTimelineMeta: ComponentMeta = {name:'StatusTimeline',category:'feedback',platforms:['web','native'],description:"Vertical read-only step states, distinct from horizontal progress.",storyId:'components-statustimeline--default',magicPatternsRef:'shared/back-office/ui.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}
