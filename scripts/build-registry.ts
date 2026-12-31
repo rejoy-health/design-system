@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url'
 import fs from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
@@ -64,7 +65,7 @@ function extractPropsFromFile(filePath: string, componentName: string): Extracte
 }
 
 async function loadMeta(metaPath: string): Promise<ComponentMeta> {
-  const mod = (await import(metaPath)) as Record<string, unknown>
+  const mod = (await import(pathToFileURL(metaPath).href)) as Record<string, unknown>
   const metaEntry = Object.values(mod).find(
     (v): v is ComponentMeta =>
       typeof v === 'object' && v !== null && 'name' in v && 'storyId' in v,
