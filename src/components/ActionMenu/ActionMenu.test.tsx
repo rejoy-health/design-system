@@ -1,0 +1,5 @@
+import { render,screen,fireEvent } from '@testing-library/react'
+import { describe,it,expect,vi } from 'vitest'
+import { DesignSystemProvider } from '../../config'
+import { ActionMenu } from './ActionMenu'
+describe('ActionMenu',()=>{it('handles neutral state',()=>{const action=vi.fn();render(<DesignSystemProvider><ActionMenu items={[{id:'a',label:'First',onSelect:action},{id:'b',label:'Second',onSelect:action,disabled:true},{id:'c',label:'Third',onSelect:action}]}/></DesignSystemProvider>);const trigger=screen.getByRole('button',{name:'More options'});fireEvent.click(trigger);expect(screen.getByRole('menu')).toBeTruthy();expect(document.activeElement).toBe(screen.getByRole('menuitem',{name:'First'}));fireEvent.keyDown(document.activeElement!,{key:'ArrowDown'});expect(document.activeElement).toBe(screen.getByRole('menuitem',{name:'Third'}));fireEvent.keyDown(document.activeElement!,{key:'Escape'});expect(screen.queryByRole('menu')).toBeNull();expect(document.activeElement).toBe(trigger);fireEvent.click(trigger);fireEvent.click(screen.getByRole('menuitem',{name:'First'}));expect(action).toHaveBeenCalledTimes(1);expect(screen.queryByRole('menu')).toBeNull()})})

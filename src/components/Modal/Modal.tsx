@@ -3,20 +3,25 @@ import {
   Adapt,
   Dialog,
   Sheet,
+  ScrollView,
   Text,
   View,
   XStack,
   YStack,
   styled,
+  isWeb,
+  useTheme,
 } from 'tamagui'
 import { Icon } from '../Icon'
 
-export type ModalSize = 'sm' | 'md' | 'lg'
+export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
 
-const MODAL_MAX_WIDTH: Record<ModalSize, number> = {
+const MODAL_MAX_WIDTH: Record<ModalSize, number | "95%"> = {
   sm: 384,
   md: 448,
   lg: 560,
+  xl: 576,
+  full: "95%",
 }
 
 const CloseButton = styled(View, {
@@ -38,6 +43,10 @@ export interface ModalProps {
   subtitle?: string
   size?: ModalSize
   children: ReactNode
+  closeOnOutsideClick?: boolean
+  closeOnEsc?: boolean
+  scrollable?: boolean
+  footer?: ReactNode
 }
 
 export function Modal({
@@ -46,8 +55,13 @@ export function Modal({
   title,
   subtitle,
   size = 'md',
+  closeOnOutsideClick = true,
+  closeOnEsc = true,
+  scrollable = false,
+  footer,
   children,
 }: ModalProps) {
+  const theme=useTheme()
   return (
     <Dialog
       modal
@@ -57,8 +71,8 @@ export function Modal({
       }}
     >
       <Adapt platform="touch">
-        <Sheet modal dismissOnSnapToBottom zIndex={200}>
-          <Sheet.Overlay backgroundColor="scrim" />
+        <Sheet modal dismissOnSnapToBottom dismissOnOverlayPress={closeOnOutsideClick} zIndex={200}>
+          <Sheet.Overlay backgroundColor="modalScrim" zIndex={199} />
           <Sheet.Handle backgroundColor="borderColorSubtle" />
           <Sheet.Container
             backgroundColor="background"
@@ -74,15 +88,19 @@ export function Modal({
       <Dialog.Portal>
         <Dialog.Overlay
           key="modal-overlay"
-          backgroundColor="scrim"
-          onPress={onClose}
+          backgroundColor="modalScrim"
+          {...(isWeb?{style:{backdropFilter:"blur(4px)"}} as Record<string,unknown>:{})}
         />
         <Dialog.Content
           key="modal-content"
           elevate
-          width="92%"
+          {...(isWeb?{style:{boxShadow:"0 8px 24px "+theme.overlayShadow.val}} as Record<string,unknown>:{})}
+          width={size === "full" ? "95%" : "92%"}
+          maxHeight={size === "full" || scrollable ? "90%" : undefined}
+          onEscapeKeyDown={(event) => { if (!closeOnEsc) event.cancel() }}
+          onPointerDownOutside={(event) => { if (!closeOnOutsideClick) event.cancel() }}
           maxWidth={MODAL_MAX_WIDTH[size]}
-          backgroundColor="background"
+          backgroundColor="backgroundApp"
           borderRadius="$lg"
           borderWidth={1}
           borderColor="borderColorSubtle"
@@ -105,6 +123,7 @@ export function Modal({
               <CloseButton
                 role="button"
                 aria-label="Close"
+                {...({ type: "button" } as Record<string, unknown>)}
                 onPress={onClose}
               >
                 <Icon name="x" size="sm" color="colorMuted" />
@@ -120,7 +139,8 @@ export function Modal({
             ) : null}
           </YStack>
 
-          <View>{children}</View>
+          {scrollable ? <ScrollView>{children}</ScrollView> : <View>{children}</View>}
+          {footer ? <View>{footer}</View> : null}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog>

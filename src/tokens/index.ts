@@ -39,6 +39,9 @@ export const colorTokens = {
   apricotInk: '#8A5320',
   error: '#B23D33',
   scrim: 'rgba(15, 23, 32, 0.40)',
+  sheetScrim: 'rgba(31, 77, 74, 0.20)',
+  modalScrim: 'rgba(31, 77, 74, 0.30)',
+  overlayShadow: 'rgba(0, 0, 0, 0.15)',
   callSurface: '#19232E',
 
   googleRed: '#EA4335',

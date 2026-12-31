@@ -1,0 +1,2 @@
+import type { ComponentMeta } from '../../meta/types'
+export const actionMenuMeta: ComponentMeta = {name:'ActionMenu',category:'navigation',platforms:['web','native'],description:"Generic overflow/profile menu with app-owned callbacks; native uses existing Modal.",storyId:'components-actionmenu--default',magicPatternsRef:'shared/thought-record/components/thoughtRecord/OverflowMenu.tsx',whenToUse:['Generic presentational control.'],whenNotToUse:['Domain routing, clinical interpretation or data persistence.'],a11y:['Accessible named control; native runtime must be verified.']}

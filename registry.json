@@ -38,6 +38,9 @@
       "apricotInk",
       "error",
       "scrim",
+      "sheetScrim",
+      "modalScrim",
+      "overlayShadow",
       "callSurface",
       "googleRed",
       "googleBlue",
@@ -83,11 +86,15 @@
       "reactionBorder",
       "mutedBadgeBorder",
       "pageDotsInactive",
+      "toggleTrackMuted",
       "apricot",
       "apricotSoft",
       "apricotBorder",
       "apricotInk",
       "scrim",
+      "sheetScrim",
+      "modalScrim",
+      "overlayShadow",
       "callSurface",
       "onDark"
     ],
@@ -293,6 +300,55 @@
       "magicPatternsRef": "shared/rejoy-design-system/components/Card"
     },
     {
+      "name": "ActionMenu",
+      "category": "navigation",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Generic overflow/profile menu with app-owned callbacks; native uses existing Modal.",
+      "storyId": "components-actionmenu--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/ActionMenu/ActionMenu.tsx",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly ActionMenuItem[]",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Generic presentational control."
+      ],
+      "whenNotToUse": [
+        "Domain routing, clinical interpretation or data persistence."
+      ],
+      "a11y": [
+        "Accessible named control; native runtime must be verified."
+      ],
+      "magicPatternsRef": "shared/thought-record/components/thoughtRecord/OverflowMenu.tsx"
+    },
+    {
       "name": "Alert",
       "category": "feedback",
       "platforms": [
@@ -447,6 +503,77 @@
       "a11y": [
         "Pair semantic colors with clear text labels so status is never conveyed by color alone."
       ]
+    },
+    {
+      "name": "BottomSheet",
+      "category": "feedback",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Controlled standalone bottom sheet with fit/tall modes, optional title, drag and content padding.",
+      "storyId": "components-bottomsheet--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/BottomSheet/BottomSheet.tsx",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "BottomSheetSize",
+          "optional": true
+        },
+        {
+          "name": "draggable",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "padded",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "A bottom-anchored overlay independently of device."
+      ],
+      "whenNotToUse": [
+        "Centered dialog that adapts to touch (use Modal)."
+      ],
+      "a11y": [
+        "Tamagui modal Sheet provides accessible name, web Escape and focus support.",
+        "Close button for titled or nondraggable bare sheets.",
+        "Native runtime and drag gestures require device verification."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/BottomSheet"
     },
     {
       "name": "Button",
@@ -649,6 +776,78 @@
         "Accessible named control; native runtime must be verified."
       ],
       "magicPatternsRef": "shared/back-office/ui.tsx"
+    },
+    {
+      "name": "Disclosure",
+      "category": "navigation",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Collapsible disclosure section with uppercase header, optional badge count, quiet description, and rotating chevron.",
+      "storyId": "components-disclosure--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Disclosure/Disclosure.tsx",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "tone",
+          "type": "DisclosureTone",
+          "optional": true
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "divided",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "Progressive disclosure of secondary information or advanced form options.",
+        "Collapsible sections inside Cards or list items."
+      ],
+      "whenNotToUse": [
+        "Navigating between full pages or modal workflows (use Tabs or Modal).",
+        "Inline paragraph text expansion (use ReadMore)."
+      ],
+      "a11y": [
+        "Renders role=\"button\" with type=\"button\", aria-expanded, and aria-controls linking trigger to content.",
+        "Provides accessibilityRole=\"button\" and accessibilityState={{ expanded }} on native platforms."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Disclosure"
     },
     {
       "name": "Divider",
@@ -1073,6 +1272,26 @@
           "name": "children",
           "type": "ReactNode",
           "optional": false
+        },
+        {
+          "name": "closeOnOutsideClick",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "closeOnEsc",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "scrollable",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true
         }
       ],
       "whenToUse": [
@@ -1380,6 +1599,48 @@
         "Accessible named control; native runtime must be verified."
       ],
       "magicPatternsRef": "shared/perinatal-mvp/components/EncouragementReactions.tsx"
+    },
+    {
+      "name": "ReadMore",
+      "category": "navigation",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Quiet inline link with 14px chevron that reveals secondary explanation copy on demand with accessible expand/collapse state.",
+      "storyId": "components-readmore--default",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/ReadMore/ReadMore.tsx",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "lessLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ],
+      "whenToUse": [
+        "Revealing secondary or supporting body copy on demand without cluttering the initial layout.",
+        "Compact explanations of clinical terms or questionnaire instructions."
+      ],
+      "whenNotToUse": [
+        "Section-level card collapses (use Disclosure).",
+        "Navigating to another screen or external site (use Button or Link)."
+      ],
+      "a11y": [
+        "Renders role=\"button\" with type=\"button\", aria-expanded, and aria-controls.",
+        "Chevron icon is marked aria-hidden=\"true\"."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/ReadMore"
     },
     {
       "name": "SectionHeading",
@@ -1787,6 +2048,57 @@
         "Accessible named control; native runtime must be verified."
       ],
       "magicPatternsRef": "shared/therapist-mvp/components/shell/Toast.tsx"
+    },
+    {
+      "name": "Toggle",
+      "category": "forms",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Immediate on/off switch control (40x24px track, 20x20px thumb) with Juniper active state and accessible switch semantics.",
+      "storyId": "components-toggle--all-variants",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/Toggle/Toggle.tsx",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "optional": false
+        },
+        {
+          "name": "labelledBy",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "whenToUse": [
+        "Immediate binary settings that apply without a confirmation step (push notifications, sound effects, sharing preferences)."
+      ],
+      "whenNotToUse": [
+        "Form fields requiring an explicit submit button (use Checkbox or RadioGroup).",
+        "Selecting between multiple named options (use Select or Tabs)."
+      ],
+      "a11y": [
+        "Renders role=\"switch\" with aria-checked, aria-labelledby, and optional aria-label.",
+        "Provides accessibilityRole=\"switch\" and accessibilityState={{ checked, disabled }} on native."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/Toggle"
     },
     {
       "name": "UploadPlaceholder",

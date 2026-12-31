@@ -9,21 +9,24 @@
 - Reference components in review by their Storybook Story ID.
 
 ## Semantic Color Tokens
-background, backgroundApp, backgroundSubtle, backgroundHover, backgroundPress, color, colorHeading, colorMuted, colorDanger, borderColor, borderColorHover, borderColorFocus, borderColorSubtle, borderColorStrong, outlineColor, coral, coralHover, coralPress, coralSoft, coralBorder, onCoral, wordmarkInk, wordmarkCoral, juniper, juniperHover, juniperPress, onJuniper, onJuniperSoft, sandstone, feedEmphasis, mistSage, sageBadgeBg, toastIconBg, ribbonPending, reactionBg, reactionBorder, mutedBadgeBorder, pageDotsInactive, apricot, apricotSoft, apricotBorder, apricotInk, scrim, callSurface, onDark
+background, backgroundApp, backgroundSubtle, backgroundHover, backgroundPress, color, colorHeading, colorMuted, colorDanger, borderColor, borderColorHover, borderColorFocus, borderColorSubtle, borderColorStrong, outlineColor, coral, coralHover, coralPress, coralSoft, coralBorder, onCoral, wordmarkInk, wordmarkCoral, juniper, juniperHover, juniperPress, onJuniper, onJuniperSoft, sandstone, feedEmphasis, mistSage, sageBadgeBg, toastIconBg, ribbonPending, reactionBg, reactionBorder, mutedBadgeBorder, pageDotsInactive, toggleTrackMuted, apricot, apricotSoft, apricotBorder, apricotInk, scrim, sheetScrim, modalScrim, overlayShadow, callSurface, onDark
 
 ## Allowed Icon Names
 alert-circle, arrow-left, arrow-right, calendar, calendar-plus, check, check-circle, chevron-down, chevron-left, chevron-right, copy, eye, eye-off, home, info, layers, loader, log-out, menu, mic, mic-off, pencil, phone-off, play, plus, refresh-cw, search, settings, shield-check, square, trash, user, user-plus, users, video, video-off, volume-2, wrench, x, x-circle, undo, arrow-down-up, chevron-up, circle, download, circle-dot, ellipsis, filter, external-link, maximize, minimize, save, users-round, user-round, volume-x, wifi-off, monitor-check, pause, play-circle, screen-share, calendar-clock, calendar-days, calendar-check, clock, calendar-x, map-pin, globe, bell, book-open, activity, upload, clipboard-check, database, file-text, clipboard-list, library, notebook-pen, share-2, shield, fingerprint, lock, shield-alert, alert-triangle, flag, help-circle, life-buoy, sparkles, bot, wind, heart, moon, badge-check, list-plus, banknote, building, list-checks, credit-card, messages-square, message-square, message-circle, phone, paperclip, mail, megaphone, send
 
 ## Components
 - **ActionCard** (web, native) — Composable card layout combining a Literata title, optional status Badge, description, metadata line, and primary full-width Button action. [story: `components-actioncard--all-states`]
+- **ActionMenu** (web, native) — Generic overflow/profile menu with app-owned callbacks; native uses existing Modal. [story: `components-actionmenu--default`]
 - **Alert** (web, native) — Inline status banner and callout surface supporting error, success, calm, and warm semantic tones with automatic icon tinting and optional dismiss action. [story: `components-alert--all-tones`]
 - **AppIcon** (web, native) — Standalone branded mark container composing the approved canonical Wordmark artwork. [story: `components-appicon--gallery`]
 - **Avatar** (web, native) — Initials-only circular person avatar on a warm Re:Joy palette surface (sandstone, sage, apricot) across sm, md, lg, and xl sizes. [story: `components-avatar--all-variants`]
 - **Badge** (web, native) — Compact pill status indicator using Re:Joy semantic tones (sage, apricot, muted, juniper, error) with optional leading icon. [story: `components-badge--all-variants`]
+- **BottomSheet** (web, native) — Controlled standalone bottom sheet with fit/tall modes, optional title, drag and content padding. [story: `components-bottomsheet--default`]
 - **Button** (web, native) — Primary interactive action control with Re:Joy brand variants, rounded/pill shapes, icon slots, loading spinner, and platform-tuned motion. [story: `components-button--all-variants`]
 - **Card** (web, native) — Primary Re:Joy content surface with rounded-2xl corners, configurable padding (none, sm, md, lg), optional interactive hover border shift, and a hero Deep Juniper variant. [story: `components-card--all-variants`]
 - **ComparisonTable** (web, native) — Prior versus proposed responsive comparison; mobile rows stack with labels. [story: `components-comparisontable--default`]
 - **DefinitionList** (web, native) — Responsive facts, semantic web definition list; native stacked. [story: `components-definitionlist--default`]
+- **Disclosure** (web, native) — Collapsible disclosure section with uppercase header, optional badge count, quiet description, and rotating chevron. [story: `components-disclosure--all-variants`]
 - **Divider** (web, native) — Horizontal separator line using subtle Mist Sage border token, with an optional centered muted text label. [story: `components-divider--all-variants`]
 - **EmptyState** (web, native) — Centered empty, error, or lobby state block with optional custom illustration or icon, Literata title, muted description, and primary/secondary actions. [story: `components-emptystate--all-variants`]
 - **Eyebrow** (web, native) — Fixed-size uppercase eyebrow with four semantic brand tones. [story: `components-eyebrow--all-tones`]
@@ -40,6 +43,7 @@ alert-circle, arrow-left, arrow-right, calendar, calendar-plus, check, check-cir
 - **PasswordRequirements** (web, native) — Live password validation checklist displaying pending and satisfied rules with semantic Deep Juniper check indicators. [story: `components-passwordrequirements--all-variants`]
 - **RatingScale** (web, native) — Generic 0–10 rating with null, endpoint labels, previous value and clear. [story: `components-ratingscale--default`]
 - **ReactionBar** (web, native) — Generic controlled reaction buttons; caller supplies labels, counts and selection. [story: `components-reactionbar--default`]
+- **ReadMore** (web, native) — Quiet inline link with 14px chevron that reveals secondary explanation copy on demand with accessible expand/collapse state. [story: `components-readmore--default`]
 - **SectionHeading** (web, native) — Literata section heading (h2 or h3) with optional muted description and trailing action slot. [story: `components-sectionheading--default`]
 - **SegmentRibbon** (web, native) — Generic color-token segments and legend; no health or zone classification. [story: `components-segmentribbon--default`]
 - **Select** (web, native) — Typed cross-platform select dropdown with label, hint, and error state that adapts to a BottomSheet picker on touch/native devices. [story: `components-select--default`]
@@ -49,6 +53,7 @@ alert-circle, arrow-left, arrow-right, calendar, calendar-plus, check, check-cir
 - **Tabs** (web, native) — Horizontal tab bar with pill (Deep Juniper active) and underline (Coral active indicator) variants, optional leading icon, and Badge count. [story: `components-tabs--all-variants`]
 - **TextField** (web, native) — Unified cross-platform text input and multiline textarea with label, optional indicator, helper hint, validation error state, and built-in password visibility toggle. [story: `components-textfield--all-states`]
 - **Toast** (web, native) — Generic controlled toast presenter; caller owns placement and message. [story: `components-toast--default`]
+- **Toggle** (web, native) — Immediate on/off switch control (40x24px track, 20x20px thumb) with Juniper active state and accessible switch semantics. [story: `components-toggle--all-variants`]
 - **UploadPlaceholder** (web, native) — Neutral file-selection placeholder with callback; no actual upload. [story: `components-uploadplaceholder--default`]
 - **Wordmark** (web, native) — Official Re:Joy brand lockup pairing the circular Juniper/Coral mark with the two-tone Literata wordmark. [story: `components-wordmark--default`]
 

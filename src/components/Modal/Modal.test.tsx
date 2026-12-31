@@ -4,6 +4,12 @@ import { DesignSystemProvider } from '../../config'
 import { Modal } from './Modal'
 
 describe('Modal', () => {
+  it('supports additive full size, optional footer and scrollable content', () => {
+    render(<DesignSystemProvider><Modal title="Large" size="full" onClose={()=>{}} scrollable footer="Footer">Body</Modal></DesignSystemProvider>)
+    expect(screen.getByText('Large')).toBeTruthy()
+    expect(screen.getByText('Body')).toBeTruthy()
+    expect(screen.getByText('Footer')).toBeTruthy()
+  })
   it('renders title, subtitle, and children when open and calls onClose', () => {
     const onClose = vi.fn()
     render(

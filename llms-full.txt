@@ -39,11 +39,15 @@
 - `reactionBorder`: `rgba(31, 77, 74, 0.40)`
 - `mutedBadgeBorder`: `rgba(115, 105, 126, 0.25)`
 - `pageDotsInactive`: `rgba(115, 105, 126, 0.30)`
+- `toggleTrackMuted`: `rgba(115, 105, 126, 0.30)`
 - `apricot`: `#F2B27C`
 - `apricotSoft`: `rgba(242, 178, 124, 0.20)`
 - `apricotBorder`: `rgba(242, 178, 124, 0.60)`
 - `apricotInk`: `#8A5320`
 - `scrim`: `rgba(15, 23, 32, 0.40)`
+- `sheetScrim`: `rgba(31, 77, 74, 0.20)`
+- `modalScrim`: `rgba(31, 77, 74, 0.30)`
+- `overlayShadow`: `rgba(0, 0, 0, 0.15)`
 - `callSurface`: `#19232E`
 - `onDark`: `#FFFFFF`
 
@@ -76,6 +80,30 @@ Composable card layout combining a Literata title, optional status Badge, descri
 
 **Accessibility:**
 - Delegates button semantics and disabled/busy states to the design-system Button primitive.
+
+### ActionMenu
+- **Import:** `import { ActionMenu } from '@rejoy/design-system'`
+- **Category:** navigation | **Platforms:** web, native
+- **Story ID:** `components-actionmenu--default`
+- **Source:** `src/components/ActionMenu/ActionMenu.tsx`
+
+Generic overflow/profile menu with app-owned callbacks; native uses existing Modal.
+
+**Props:**
+- `items: readonly ActionMenuItem[]`
+- `label?: string`
+- `status?: string`
+- `disabled?: boolean`
+- `initials?: string`
+
+**When to use:**
+- Generic presentational control.
+
+**When NOT to use:**
+- Domain routing, clinical interpretation or data persistence.
+
+**Accessibility:**
+- Accessible named control; native runtime must be verified.
 
 ### Alert
 - **Import:** `import { Alert } from '@rejoy/design-system'`
@@ -171,6 +199,36 @@ Compact pill status indicator using Re:Joy semantic tones (sage, apricot, muted,
 
 **Accessibility:**
 - Pair semantic colors with clear text labels so status is never conveyed by color alone.
+
+### BottomSheet
+- **Import:** `import { BottomSheet } from '@rejoy/design-system'`
+- **Category:** feedback | **Platforms:** web, native
+- **Story ID:** `components-bottomsheet--default`
+- **Source:** `src/components/BottomSheet/BottomSheet.tsx`
+
+Controlled standalone bottom sheet with fit/tall modes, optional title, drag and content padding.
+
+**Props:**
+- `open: boolean`
+- `onClose: () => void`
+- `title?: ReactNode`
+- `description?: ReactNode`
+- `size?: BottomSheetSize`
+- `draggable?: boolean`
+- `padded?: boolean`
+- `accessibilityLabel?: string`
+- `children: ReactNode`
+
+**When to use:**
+- A bottom-anchored overlay independently of device.
+
+**When NOT to use:**
+- Centered dialog that adapts to touch (use Modal).
+
+**Accessibility:**
+- Tamagui modal Sheet provides accessible name, web Escape and focus support.
+- Close button for titled or nondraggable bare sheets.
+- Native runtime and drag gestures require device verification.
 
 ### Button
 - **Import:** `import { Button } from '@rejoy/design-system'`
@@ -274,6 +332,37 @@ Responsive facts, semantic web definition list; native stacked.
 
 **Accessibility:**
 - Accessible named control; native runtime must be verified.
+
+### Disclosure
+- **Import:** `import { Disclosure } from '@rejoy/design-system'`
+- **Category:** navigation | **Platforms:** web, native
+- **Story ID:** `components-disclosure--all-variants`
+- **Source:** `src/components/Disclosure/Disclosure.tsx`
+
+Collapsible disclosure section with uppercase header, optional badge count, quiet description, and rotating chevron.
+
+**Props:**
+- `label: ReactNode`
+- `tone?: DisclosureTone`
+- `count?: number`
+- `description?: ReactNode`
+- `defaultOpen?: boolean`
+- `open?: boolean`
+- `onOpenChange?: (open: boolean) => void`
+- `divided?: boolean`
+- `children: ReactNode`
+
+**When to use:**
+- Progressive disclosure of secondary information or advanced form options.
+- Collapsible sections inside Cards or list items.
+
+**When NOT to use:**
+- Navigating between full pages or modal workflows (use Tabs or Modal).
+- Inline paragraph text expansion (use ReadMore).
+
+**Accessibility:**
+- Renders role="button" with type="button", aria-expanded, and aria-controls linking trigger to content.
+- Provides accessibilityRole="button" and accessibilityState={{ expanded }} on native platforms.
 
 ### Divider
 - **Import:** `import { Divider } from '@rejoy/design-system'`
@@ -504,6 +593,10 @@ Accessible modal dialog on desktop web that automatically adapts to a swipe-to-d
 - `subtitle?: string`
 - `size?: ModalSize`
 - `children: ReactNode`
+- `closeOnOutsideClick?: boolean`
+- `closeOnEsc?: boolean`
+- `scrollable?: boolean`
+- `footer?: ReactNode`
 
 **When to use:**
 - Focused form flows, confirmations, and detail overlays (invite user, create session, edit member).
@@ -659,6 +752,31 @@ Generic controlled reaction buttons; caller supplies labels, counts and selectio
 
 **Accessibility:**
 - Accessible named control; native runtime must be verified.
+
+### ReadMore
+- **Import:** `import { ReadMore } from '@rejoy/design-system'`
+- **Category:** navigation | **Platforms:** web, native
+- **Story ID:** `components-readmore--default`
+- **Source:** `src/components/ReadMore/ReadMore.tsx`
+
+Quiet inline link with 14px chevron that reveals secondary explanation copy on demand with accessible expand/collapse state.
+
+**Props:**
+- `label?: string`
+- `lessLabel?: string`
+- `children: ReactNode`
+
+**When to use:**
+- Revealing secondary or supporting body copy on demand without cluttering the initial layout.
+- Compact explanations of clinical terms or questionnaire instructions.
+
+**When NOT to use:**
+- Section-level card collapses (use Disclosure).
+- Navigating to another screen or external site (use Button or Link).
+
+**Accessibility:**
+- Renders role="button" with type="button", aria-expanded, and aria-controls.
+- Chevron icon is marked aria-hidden="true".
 
 ### SectionHeading
 - **Import:** `import { SectionHeading } from '@rejoy/design-system'`
@@ -876,6 +994,32 @@ Generic controlled toast presenter; caller owns placement and message.
 
 **Accessibility:**
 - Accessible named control; native runtime must be verified.
+
+### Toggle
+- **Import:** `import { Toggle } from '@rejoy/design-system'`
+- **Category:** forms | **Platforms:** web, native
+- **Story ID:** `components-toggle--all-variants`
+- **Source:** `src/components/Toggle/Toggle.tsx`
+
+Immediate on/off switch control (40x24px track, 20x20px thumb) with Juniper active state and accessible switch semantics.
+
+**Props:**
+- `checked: boolean`
+- `onChange: (checked: boolean) => void`
+- `labelledBy?: string`
+- `label?: string`
+- `disabled?: boolean`
+
+**When to use:**
+- Immediate binary settings that apply without a confirmation step (push notifications, sound effects, sharing preferences).
+
+**When NOT to use:**
+- Form fields requiring an explicit submit button (use Checkbox or RadioGroup).
+- Selecting between multiple named options (use Select or Tabs).
+
+**Accessibility:**
+- Renders role="switch" with aria-checked, aria-labelledby, and optional aria-label.
+- Provides accessibilityRole="switch" and accessibilityState={{ checked, disabled }} on native.
 
 ### UploadPlaceholder
 - **Import:** `import { UploadPlaceholder } from '@rejoy/design-system'`
