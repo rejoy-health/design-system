@@ -18,17 +18,21 @@ const ControlShell = styled(View, {
   flexDirection: 'row',
   alignItems: 'center',
   backgroundColor: 'background',
-  borderRadius: '$md',
+  borderRadius: '$lg',
   borderWidth: 1,
   borderStyle: 'solid',
-  borderColor: 'borderColorSubtle',
-  paddingHorizontal: 14,
+  borderColor: 'backgroundApp',
+  paddingHorizontal: '$4',
   transition: 'quick',
 
   variants: {
     focused: {
       true: {
         borderColor: 'borderColorStrong',
+        outlineColor: 'borderColor',
+        outlineWidth: 2,
+        outlineStyle: 'solid',
+        outlineOffset: 1,
       },
     },
     invalid: {
@@ -44,7 +48,7 @@ const ControlShell = styled(View, {
     multiline: {
       true: {
         alignItems: 'flex-start',
-        paddingVertical: '$2',
+        paddingVertical: 0,
       },
     },
   } as const,
@@ -59,10 +63,10 @@ const BareInput = styled(TamaguiInput, {
   outlineColor: 'transparent',
   backgroundColor: 'transparent',
   paddingHorizontal: 0,
-  paddingVertical: 10,
+  paddingVertical: 14,
   fontFamily: '$body',
-  fontSize: '$sm',
-  lineHeight: '$sm',
+  fontSize: 15,
+  lineHeight: '$md',
   color: 'color',
   placeholderTextColor: 'colorMuted',
   outlineWidth: 0,
@@ -77,9 +81,9 @@ const BareTextArea = styled(TamaguiTextArea, {
   outlineColor: 'transparent',
   backgroundColor: 'transparent',
   paddingHorizontal: 0,
-  paddingVertical: '$1',
+  paddingVertical: 14,
   fontFamily: '$body',
-  fontSize: '$sm',
+  fontSize: 15,
   lineHeight: '$md',
   color: 'color',
   placeholderTextColor: 'colorMuted',
@@ -88,6 +92,12 @@ const BareTextArea = styled(TamaguiTextArea, {
 
 const ToggleButton = styled(View, {
   name: 'TextFieldToggle',
+  render: 'button',
+  borderWidth: 0,
+  outlineColor: 'focus-visible:borderColor',
+  outlineStyle: 'focus-visible:solid',
+  outlineWidth: 'focus-visible:2px',
+  outlineOffset: 'focus-visible:2px',
   padding: '$1',
   marginLeft: '$2',
   borderRadius: '$sm',
@@ -98,7 +108,8 @@ const ToggleButton = styled(View, {
 const HelperText = styled(Text, {
   name: 'TextFieldHelper',
   fontFamily: '$body',
-  fontSize: '$xs',
+  marginLeft: 4,
+  fontSize: 11,
   lineHeight: '$xs',
 
   variants: {
@@ -140,18 +151,21 @@ export function TextField({
   disabled = false,
   onFocus,
   onBlur,
+  'aria-describedby': callerDescription,
   ...rest
 }: TextFieldProps) {
   const generatedId = useId()
   const fieldId = id ?? generatedId
+  const helperId = error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined
+  const descriptionIds = [callerDescription, helperId].filter(Boolean).join(' ') || undefined
   const [focused, setFocused] = useState(false)
   const [revealed, setRevealed] = useState(false)
 
   return (
     <YStack gap={6} width="100%">
       {label ? (
-        <XStack alignItems="center" gap="$1">
-          <Label htmlFor={fieldId}>{label}</Label>
+        <XStack alignItems="center" gap="$1" paddingLeft={4}>
+          <Label htmlFor={fieldId} tone="muted" fontSize={10} fontWeight="700" textTransform="uppercase" letterSpacing={0.5}>{label}</Label>
           {optional ? (
             <Text fontFamily="$body" fontSize="$xs" color="colorMuted">
               (optional)
@@ -171,8 +185,9 @@ export function TextField({
             id={fieldId}
             disabled={disabled}
             numberOfLines={rows}
-            minHeight={rows * 22 + 16}
+            minHeight={rows * 20 + 28}
             aria-invalid={Boolean(error) || undefined}
+            aria-describedby={descriptionIds}
             onFocus={(e) => {
               setFocused(true)
               onFocus?.(e as Parameters<NonNullable<typeof onFocus>>[0])
@@ -193,6 +208,7 @@ export function TextField({
               ? ({ type: revealed ? 'text' : 'password' } as Record<string, unknown>)
               : {})}
             aria-invalid={Boolean(error) || undefined}
+            aria-describedby={descriptionIds}
             onFocus={(e) => {
               setFocused(true)
               onFocus?.(e)
@@ -209,7 +225,13 @@ export function TextField({
           <ToggleButton
             role="button"
             aria-label={revealed ? 'Hide password' : 'Show password'}
-            onPress={() => setRevealed((prev) => !prev)}
+            aria-pressed={revealed}
+            aria-disabled={disabled || undefined}
+            onPress={() => { if (!disabled) setRevealed((prev) => !prev) }}
+            {...(isWeb
+              ? ({ type: 'button', disabled } as Record<string, unknown>)
+              : { accessible: true, accessibilityRole: 'button' as const,
+                  accessibilityState: { disabled, selected: revealed } })}
           >
             <Icon name={revealed ? 'eye-off' : 'eye'} size="sm" color="colorMuted" />
           </ToggleButton>
@@ -217,11 +239,11 @@ export function TextField({
       </ControlShell>
 
       {error ? (
-        <HelperText tone="error" role="alert">
+        <HelperText id={helperId} tone="error" role="alert">
           {error}
         </HelperText>
       ) : hint ? (
-        <HelperText tone="hint">{hint}</HelperText>
+        <HelperText id={helperId} tone="hint">{hint}</HelperText>
       ) : null}
     </YStack>
   )

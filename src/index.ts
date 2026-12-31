@@ -156,3 +156,4 @@ export { DefinitionList, type DefinitionListProps, type FactItem, definitionList
 export { StatusTimeline, type StatusTimelineProps, type TimelineStep, type TimelineState, statusTimelineMeta } from './components/StatusTimeline'
 
 export { ComparisonTable, type ComparisonTableProps, type ComparisonRow, comparisonTableMeta } from './components/ComparisonTable'
+export { AppIcon, appIconMeta, type AppIconProps, type AppIconMode, type AppIconShape, type AppIconVariant } from './components/AppIcon'

@@ -340,6 +340,30 @@
       "magicPatternsRef": "shared/rejoy-design-system/components/Callout"
     },
     {
+      "name": "AppIcon",
+      "category": "media",
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "description": "Standalone branded mark container composing the approved canonical Wordmark artwork.",
+      "storyId": "components-appicon--gallery",
+      "importPath": "@rejoy/design-system",
+      "sourceFile": "src/components/AppIcon/AppIcon.tsx",
+      "props": [],
+      "whenToUse": [
+        "Logo tiles, brand specimens and app icon previews."
+      ],
+      "whenNotToUse": [
+        "Product-state mascot or arbitrary SVG artwork; use dedicated reviewed brand assets."
+      ],
+      "a11y": [
+        "Named image, decorative internal mark; visible label is not double-announced.",
+        "Native runtime unverified."
+      ],
+      "magicPatternsRef": "shared/rejoy-design-system/components/AppIcon"
+    },
+    {
       "name": "Avatar",
       "category": "media",
       "platforms": [

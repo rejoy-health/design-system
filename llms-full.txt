@@ -103,6 +103,27 @@ Inline status banner and callout surface supporting error, success, calm, and wa
 - Uses role="alert" for error tone and role="status" for non-error tones.
 - Dismiss button exposes role="button" and aria-label="Dismiss".
 
+### AppIcon
+- **Import:** `import { AppIcon } from '@rejoy/design-system'`
+- **Category:** media | **Platforms:** web, native
+- **Story ID:** `components-appicon--gallery`
+- **Source:** `src/components/AppIcon/AppIcon.tsx`
+
+Standalone branded mark container composing the approved canonical Wordmark artwork.
+
+**Props:**
+- Inherits Tamagui styled primitive props (see source).
+
+**When to use:**
+- Logo tiles, brand specimens and app icon previews.
+
+**When NOT to use:**
+- Product-state mascot or arbitrary SVG artwork; use dedicated reviewed brand assets.
+
+**Accessibility:**
+- Named image, decorative internal mark; visible label is not double-announced.
+- Native runtime unverified.
+
 ### Avatar
 - **Import:** `import { Avatar } from '@rejoy/design-system'`
 - **Category:** media | **Platforms:** web, native

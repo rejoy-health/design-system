@@ -17,6 +17,7 @@ alert-circle, arrow-left, arrow-right, calendar, calendar-plus, check, check-cir
 ## Components
 - **ActionCard** (web, native) — Composable card layout combining a Literata title, optional status Badge, description, metadata line, and primary full-width Button action. [story: `components-actioncard--all-states`]
 - **Alert** (web, native) — Inline status banner and callout surface supporting error, success, calm, and warm semantic tones with automatic icon tinting and optional dismiss action. [story: `components-alert--all-tones`]
+- **AppIcon** (web, native) — Standalone branded mark container composing the approved canonical Wordmark artwork. [story: `components-appicon--gallery`]
 - **Avatar** (web, native) — Initials-only circular person avatar on a warm Re:Joy palette surface (sandstone, sage, apricot) across sm, md, lg, and xl sizes. [story: `components-avatar--all-variants`]
 - **Badge** (web, native) — Compact pill status indicator using Re:Joy semantic tones (sage, apricot, muted, juniper, error) with optional leading icon. [story: `components-badge--all-variants`]
 - **Button** (web, native) — Primary interactive action control with Re:Joy brand variants, rounded/pill shapes, icon slots, loading spinner, and platform-tuned motion. [story: `components-button--all-variants`]
